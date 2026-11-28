@@ -231,6 +231,15 @@
     </div>
     <p class="cap"><b>One loop, ten presets.</b> Two bars of the loop dry, then four bars of each preset. The sound is the plugin and nothing else.</p>
   </div>
+  <div class="studio" id="ch_tour2">
+    <div class="label">Preset tour &middot; Chop on a second loop</div>
+    <div class="frame">
+      <video id="ch_tour2Vid" playsinline preload="metadata" poster="img/ui/chop_preset_tour_kong.jpg?v=v1128k" controlslist="nodownload"><source src="https://video.sebastianmacan.com/img/video/chop_preset_tour_kong.mp4?v=v1128k" type="video/mp4"></video>
+      <div class="play" aria-label="Play"><span></span></div>
+      <div class="sound">&#9654; WITH SOUND</div>
+    </div>
+    <p class="cap"><b>Same ten presets, different loop.</b> Two bars dry, then three bars of each preset on a darker synth pad.</p>
+  </div>
   <script>
     document.querySelectorAll('.studio').forEach(function(w){var v=w.querySelector('video'),p=w.querySelector('.play');
     p.addEventListener('click',function(){document.querySelectorAll('.studio video').forEach(function(o){if(o!==v)o.pause();});v.setAttribute('controls','');v.play();});

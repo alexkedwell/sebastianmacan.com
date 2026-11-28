@@ -137,6 +137,13 @@
   details.more .inner { padding:0 24px 24px; background:var(--bg); }
   details.more .inner > h2:first-child { margin-top:30px; }
   @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
+  details.more[data-look="big"] { border:0; }
+  details.more[data-look="big"] > summary { padding:24px; }
+  details.more[data-look="big"] > summary span { font-size:27px; letter-spacing:-.02em; background:linear-gradient(135deg,var(--g1),var(--g2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  details.more[data-look="big"] > summary small { -webkit-text-fill-color:var(--dim); font-size:14px; margin-top:5px; }
+  @media (max-width:560px) { details.more[data-look="big"] > summary { padding:20px 16px; } details.more[data-look="big"] > summary span { font-size:23px; } }
+  .bot { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--g1); border-radius:12px; padding:14px 18px; margin:10px 0; }
+  .bot b { color:var(--txt); }
 </style>
 <script type="application/ld+json">
 {
@@ -260,18 +267,8 @@
   <h2>What Chop does</h2>
   <p>Drop it on a pad, a vocal, a guitar loop, a whole bus. Chop opens and closes on the beat so the sound turns into a rhythm. Six rates from quarter notes to 1/32s with triplets, five patterns from straight to gallop to random, and a LENGTH knob that decides how much of every step you hear. SHAPE goes from a soft pluck to a hard gate. SWING and HUMANIZE keep it from sounding like a machine.</p>
 
-  <section class="madewith">
-  <h2>Hear Chop</h2>
-  <p>Press play.</p>
-  <div class="mw" data-src="audio/chop_preset_tour.m4a?v=v1128c">
-        <span class="mw-play" role="button" tabindex="0" aria-label="Play Preset Tour"><svg class="p" viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="s" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4" height="11" rx="1"/><rect x="9.5" y="2.5" width="4" height="11" rx="1"/></svg></span>
-        <div class="mw-body"><div class="mw-lbl">Made with</div><div class="mw-title">Preset Tour <span>&middot; Chop</span></div><div class="mw-bar"><i></i></div></div>
-        <span class="mw-time">--:--</span>
-      </div>
-  </section>
-
-  <details class="more" id="more">
-    <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
+  <details class="more" id="more" data-look="big">
+    <summary><span>How to use Chop<small>Three steps, every knob, common questions</small></span><i></i></summary>
     <div class="inner">
   <h2>Same family as Smear, Stutter and Twitch</h2>
   <p>Chop shares its panel, its chomper and its engine with all three. Each one does one thing, and all four are free. Nothing held back.</p>

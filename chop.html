@@ -125,6 +125,19 @@
   .studio.playing .sound { display:none; }
   .studio .cap { color:var(--dim); font-size:15px; margin:12px 4px 0; line-height:1.55; }
   .studio .cap b { color:var(--txt); }
+  .ix { margin:14px 0 0; }
+  .ix .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .ix .k { font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin:0 6px 0 4px; flex:0 0 auto; }
+  .ix .loop { cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--txt); border-radius:14px; padding:10px 16px; font:inherit; font-weight:800; font-size:14px; line-height:1.2; text-align:left; transition:transform .12s, border-color .12s; }
+  .ix .loop small { display:block; font-weight:600; font-size:11px; color:var(--dim); letter-spacing:.06em; }
+  .ix .loop:hover { transform:translateY(-2px); border-color:var(--g1); }
+  .ix .loop.on { background:linear-gradient(135deg,var(--g1),var(--g2)); color:#0a0a0c; border-color:transparent; box-shadow:0 8px 30px rgba(143,214,42,.25); }
+  .ix .loop.on small { color:rgba(10,10,12,.7); }
+  .ix .chips { margin-top:10px; gap:6px; }
+  .ix .chip { cursor:pointer; border:1px solid var(--line); background:transparent; color:var(--dim); border-radius:999px; padding:6px 12px; font:inherit; font-size:12px; font-weight:700; }
+  .ix .chip:hover { color:var(--txt); border-color:var(--g1); }
+  .ix .chip.on { color:#0a0a0c; background:var(--g1); border-color:var(--g1); }
+  @media (max-width:640px){ .ix .loop { flex:1 1 calc(50% - 8px); padding:9px 12px; font-size:13px; } .ix .k { flex:1 0 100%; margin-bottom:2px; } .ix .chip { padding:5px 10px; font-size:11px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -229,12 +242,28 @@
       <div class="play" aria-label="Play"><span></span></div>
       <div class="sound">&#9654; WITH SOUND</div>
     </div>
-    <p class="cap"><b>One loop, ten presets.</b> Two bars of the loop dry, then four bars of each preset. The sound is the plugin and nothing else.</p>
+    <div class="ix"><div class="row"><span class="k">Pick a loop</span><button type="button" class="loop on" data-i="0">Forsaken<small>110 BPM &middot; the original</small></button><button type="button" class="loop" data-i="1">Water Ripples<small>84 BPM</small></button><button type="button" class="loop" data-i="2">Kong Country<small>84 BPM</small></button><button type="button" class="loop" data-i="3">Rainforest<small>120 BPM</small></button></div><div class="row chips"><span class="k">Jump to</span><button type="button" class="chip" data-p="0">Dry</button><button type="button" class="chip" data-p="1">Nibble</button><button type="button" class="chip" data-p="2">Machine Gun</button><button type="button" class="chip" data-p="3">Gentle Hiccup</button><button type="button" class="chip" data-p="4">Gallop</button><button type="button" class="chip" data-p="5">Chomp</button><button type="button" class="chip" data-p="6">Triplet Bite</button><button type="button" class="chip" data-p="7">Swing Snack</button><button type="button" class="chip" data-p="8">Three Three Two</button><button type="button" class="chip" data-p="9">Offbeat Munch</button><button type="button" class="chip" data-p="10">Feral</button></div></div>
+    <p class="cap"><b>Four loops, ten presets.</b> Pick a loop and it keeps your place. Tap a preset to jump to it. The sound is the plugin and nothing else.</p>
   </div>
   <script>
     document.querySelectorAll('.studio').forEach(function(w){var v=w.querySelector('video'),p=w.querySelector('.play');
     p.addEventListener('click',function(){document.querySelectorAll('.studio video').forEach(function(o){if(o!==v)o.pause();});v.setAttribute('controls','');v.play();});
     v.addEventListener('play',function(){w.classList.add('playing');});v.addEventListener('pause',function(){if(!v.ended)w.classList.remove('playing');});v.addEventListener('ended',function(){w.classList.remove('playing');});});
+  </script>
+  <script>
+    (function(){var L=[{"name": "Forsaken", "src": "https://video.sebastianmacan.com/img/video/chop_preset_tour.mp4?v=v1128c", "marks": [0.0, 4.364, 13.091, 21.818, 30.546, 39.273, 48.0, 56.727, 65.454, 74.182, 82.909], "end": 91.67}, {"name": "Water Ripples", "src": "https://video.sebastianmacan.com/img/video/chop_preset_tour_ripples.mp4?v=v1128i", "marks": [0.0, 5.714, 14.286, 22.857, 31.429, 40.0, 48.571, 57.143, 65.714, 74.286, 82.857], "end": 91.43}, {"name": "Kong Country", "src": "https://video.sebastianmacan.com/img/video/chop_preset_tour_kong.mp4?v=v1128i", "marks": [0.0, 5.714, 14.286, 22.857, 31.429, 40.0, 48.571, 57.143, 65.714, 74.286, 82.857], "end": 91.43}, {"name": "Rainforest", "src": "https://video.sebastianmacan.com/img/video/chop_preset_tour_rainforest.mp4?v=v1128i", "marks": [0.0, 4.0, 12.0, 20.0, 28.0, 36.0, 44.0, 52.0, 60.0, 68.0, 76.0], "end": 84.0}],cur=0,w=document.getElementById('ch_tour'),v=w.querySelector('video');
+    function seg(t){var m=L[cur].marks,k=0;for(var i=0;i<m.length;i++)if(t>=m[i]-0.02)k=i;return k;}
+    function paint(){var k=v.currentTime>=L[cur].end?-1:seg(v.currentTime);w.querySelectorAll('.chip').forEach(function(c,i){c.classList.toggle('on',i===k);});}
+    v.addEventListener('timeupdate',paint);v.addEventListener('seeked',paint);
+    function start(){document.querySelectorAll('.studio video').forEach(function(o){if(o!==v)o.pause();});v.setAttribute('controls','');var q=v.play();if(q&&q.catch)q.catch(function(){});}
+    w.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){v.currentTime=L[cur].marks[+c.dataset.p]+0.01;start();});});
+    w.querySelectorAll('.loop').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;if(i===cur){start();return;}
+      var m=L[cur].marks,ct=Math.min(v.currentTime,L[cur].end-0.05),k=seg(ct),len=(k+1<m.length?m[k+1]:L[cur].end)-m[k],f=Math.min(.98,Math.max(0,(ct-m[k])/len));
+      cur=i;var n=L[i].marks,nl=(k+1<n.length?n[k+1]:L[i].end)-n[k],t=n[k]+f*nl;
+      w.querySelectorAll('.loop').forEach(function(o){o.classList.toggle('on',o===b);});
+      v.addEventListener('loadedmetadata',function h(){v.removeEventListener('loadedmetadata',h);v.currentTime=t;start();});
+      v.src=L[i].src;v.load();start();});});
+    window.__ix=function(){return {cur:cur,t:v.currentTime,paused:v.paused,seg:seg(v.currentTime)};};})();
   </script>
   <h2>What Chop does</h2>
   <p>Drop it on a pad, a vocal, a guitar loop, a whole bus. Chop opens and closes on the beat so the sound turns into a rhythm. Six rates from quarter notes to 1/32s with triplets, five patterns from straight to gallop to random, and a LENGTH knob that decides how much of every step you hear. SHAPE goes from a soft pluck to a hard gate. SWING and HUMANIZE keep it from sounding like a machine.</p>

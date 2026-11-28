@@ -120,6 +120,18 @@
   .studio.playing .sound { display:none; }
   .studio .cap { color:var(--dim); font-size:15px; margin:12px 4px 0; line-height:1.55; }
   .studio .cap b { color:var(--txt); }
+
+  details.more { margin:34px 0 8px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; }
+  details.more > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 24px; font-size:18px; font-weight:900; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary small { display:block; font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0; margin-top:3px; }
+  details.more > summary i { flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--g1),var(--g2)); transition:transform .2s; }
+  details.more > summary i::before { content:""; width:9px; height:9px; border-right:3px solid #0a0a0c; border-bottom:3px solid #0a0a0c; transform:rotate(45deg) translate(-2px,-2px); }
+  details.more[open] > summary i { transform:rotate(180deg); }
+  details.more[open] > summary { border-bottom:1px solid var(--line); }
+  details.more .inner { padding:0 24px 24px; background:var(--bg); }
+  details.more .inner > h2:first-child { margin-top:30px; }
+  @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -289,6 +301,9 @@
   <div class="bot"><b>TAPE ROOM.</b> The machine room: tape hiss with a slow wow drift, faint mains hum, blinking meters. For beats that sound like they were left running overnight.</div>
   <div class="bot"><b>YOUR TEXTURE.</b> The empty room. Drag a wav, aiff, flac, mp3 or ogg from Finder or hit LOAD TEXTURE. Fireplace turns it into a seamless bed with no audible seam, ducks it under your music, and keeps your file loaded while you flip through the other rooms. Save it as a preset and the path travels with it.</div>
 
+  <details class="more" id="more">
+    <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
+    <div class="inner">
   <h2>Presets</h2>
   <p>The room dropdown is the whole browser. Open it: the eight rooms up top, YOUR PRESETS underneath, then SAVE PRESET and DELETE PRESET. Dial in a room, save it under your own name, and it is there in every session on this machine. Pick a room while a preset is loaded and you jump straight back to the factory sound. Unlimited saves.</p>
 
@@ -316,6 +331,9 @@
   <div class="knob"><b>How do I bounce Fireplace to audio?</b> Hit SILENT CLIP, drag the clip onto the Fireplace track, then freeze and flatten the track. Your room is now an audio clip.</div>
   <div class="knob"><b>My song is longer than three minutes. Now what?</b> Put a second silent clip right after the first one (or duplicate it), then freeze and flatten. Two clips cover six minutes.</div>
   <div class="knob"><b>How do I install Fireplace?</b> Run the installer and it puts the plugin files in the right folders. Restart your DAW, rescan if needed, done.</div>
+
+    </div>
+  </details>
 
   <div class="cta">
     <span class="dl buy" role="button" tabindex="0" data-cart-buy="fireplace">Buy Fireplace &middot; $15</span>

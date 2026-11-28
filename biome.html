@@ -137,6 +137,18 @@
   .vidpair .studio .play span::before { border-width:10px 0 10px 17px; margin-left:4px; }
   .vidpair .studio .cap { font-size:13.5px; }
   @media (max-width:560px){ .vidpair { gap:8px; grid-template-columns:1fr; } .vidpair .studio .label { font-size:9.5px; letter-spacing:.08em; min-height:3em; } .vidpair .studio .cap { font-size:12px; margin-top:8px; } .vidpair .studio .sound { font-size:9px; top:8px; right:8px; padding:4px 7px; } }
+
+  details.more { margin:34px 0 8px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; }
+  details.more > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 24px; font-size:18px; font-weight:900; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary small { display:block; font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0; margin-top:3px; }
+  details.more > summary i { flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--g1),var(--g2)); transition:transform .2s; }
+  details.more > summary i::before { content:""; width:9px; height:9px; border-right:3px solid #0a0a0c; border-bottom:3px solid #0a0a0c; transform:rotate(45deg) translate(-2px,-2px); }
+  details.more[open] > summary i { transform:rotate(180deg); }
+  details.more[open] > summary { border-bottom:1px solid var(--line); }
+  details.more .inner { padding:0 24px 24px; background:var(--bg); }
+  details.more .inner > h2:first-child { margin-top:30px; }
+  @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -279,6 +291,9 @@
   <h2>What Biome does</h2>
   <p>You give it a sound. Biome turns that sound into a huge, evolving texture: pads, drones, atmospheres. Any audio works. A vocal, a guitar note, a field recording of birds, a crackly vinyl loop. Drop it in and let it grow.</p>
 
+  <details class="more" id="more">
+    <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
+    <div class="inner">
   <h2>Get started in 3 steps</h2>
   <div class="step"><b>1. Put Biome on a MIDI track.</b> Biome is an instrument, so it lives on MIDI tracks, right where your synths go. Your DAW will only let you put it on a MIDI track.</div>
   <div class="step"><b>2. Drag any sound into Biome.</b> A vocal, a guitar note, a synth. Drop the audio file right onto Biome's window, or click the empty sample box to browse for one. Right-click the box any time to replace or clear the sound.</div>
@@ -320,13 +335,15 @@
   <h3>Pro mode</h3>
   <p>Switch PLAY to DRONE and Biome plays forever, no notes needed. Old-school style. Record it to a new track while you ride the knobs, then chop the best parts.</p>
 
-
   <h2>Common questions</h2>
   <div class="knob"><b>What is a granular synthesizer?</b> A granular synth chops audio into tiny pieces called grains, then layers and stretches those grains into brand new sounds. Biome uses this to turn any sample, a vocal, a guitar note, a field recording, into evolving pads, drones and atmospheres.</div>
   <div class="knob"><b>How much is Biome?</b> $39, one-time. Instant download after checkout. Full version, no locked knobs, no subscription.</div>
   <div class="knob"><b>What DAWs does Biome work in?</b> Any DAW that loads VST3 or AU plugins: Ableton Live, Logic Pro, FL Studio, GarageBand, Reaper, Studio One and more.</div>
   <div class="knob"><b>Is there a Windows version of Biome?</b> Yes. Biome works on macOS (VST3 + AU) and Windows (VST3), code-signed on both. One purchase covers both platforms.</div>
   <div class="knob"><b>How do I install Biome?</b> Run the installer and it puts the VST3 and AU files in the right folders for you. Restart your DAW, rescan plugins if needed, and it shows up like any other plugin.</div>
+
+    </div>
+  </details>
 
   <div class="cta">
     <span class="dl buy" role="button" tabindex="0" data-cart-buy="biome">Buy Biome &middot; $39</span>

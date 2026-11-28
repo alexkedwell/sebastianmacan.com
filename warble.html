@@ -103,6 +103,18 @@
   .madewith { margin:34px 0 8px; }
   .madewith h2 { margin-bottom:6px; }
   .madewith p { color:var(--dim); font-size:14px; margin:0 0 4px; }
+
+  details.more { margin:34px 0 8px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; }
+  details.more > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 24px; font-size:18px; font-weight:900; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary small { display:block; font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0; margin-top:3px; }
+  details.more > summary i { flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--g1),var(--g2)); transition:transform .2s; }
+  details.more > summary i::before { content:""; width:9px; height:9px; border-right:3px solid #0a0a0c; border-bottom:3px solid #0a0a0c; transform:rotate(45deg) translate(-2px,-2px); }
+  details.more[open] > summary i { transform:rotate(180deg); }
+  details.more[open] > summary { border-bottom:1px solid var(--line); }
+  details.more .inner { padding:0 24px 24px; background:var(--bg); }
+  details.more .inner > h2:first-child { margin-top:30px; }
+  @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -218,6 +230,9 @@
   <h2>What Warble does</h2>
   <p>Warble is a googly-eyed bird that bends whatever you feed it. Smooth tempo-synced pitch wobble, sudden little chirp flicks, and a beak-shaped filter that opens and closes with the bend. Vocals, keys, guitars and pads come out warbling like they had a big night. And when you want a brand new sound, smash HATCH: every knob spins to a new spot and a whole new bird appears. Love one? Step back to it, save it as a preset, keep it forever.</p>
 
+  <details class="more" id="more">
+    <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
+    <div class="inner">
   <h2>Get started in 3 steps</h2>
   <div class="step"><b>1. Put Warble on any track.</b> Vocals and keys are magic, but the bird does not judge.</div>
   <div class="step"><b>2. Turn WARBLE up until it bends.</b> That is the wobble. SPEED locks it to your tempo.</div>
@@ -237,13 +252,15 @@
   <h3>Pro tip</h3>
   <p>Print a vocal chop through Warble with CHIRP high, then pick your favorite three warbled notes and resample them as a hook. Instant character melody.</p>
 
-
   <h2>Common questions</h2>
   <div class="knob"><b>What does a pitch wobbler do?</b> It bends pitch in musical motion, like vibrato with a personality. Warble adds tempo-synced wobble plus randomized birdlike gestures, so static sounds turn into living, slightly unhinged ones.</div>
   <div class="knob"><b>Is Warble really free?</b> Yes. Enter your email and the download starts right away. Full version, no locked knobs, no trial timer.</div>
   <div class="knob"><b>What DAWs does Warble work in?</b> Any DAW that loads VST3 or AU plugins: Ableton Live, Logic Pro, FL Studio, GarageBand, Reaper, Studio One and more.</div>
   <div class="knob"><b>Is there a Windows version of Warble?</b> Yes. Warble works on macOS (VST3 + AU) and Windows (VST3), code-signed on both. One download covers both platforms.</div>
   <div class="knob"><b>How do I install Warble?</b> Run the installer and it puts the VST3 and AU files in the right folders for you. Restart your DAW, rescan plugins if needed, and it shows up like any other plugin.</div>
+
+    </div>
+  </details>
 
   <div class="cta">
     <a class="dl" href="downloads/Warble-v1.4.0-macOS.pkg" data-mac="downloads/Warble-v1.4.0-macOS.pkg" data-win="downloads/Warble-v1.4.0-Windows-Setup.exe">Download Warble Free</a>

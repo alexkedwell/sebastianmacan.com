@@ -79,6 +79,18 @@
   footer { border-top:1px solid var(--line); margin-top:72px; padding:32px 0 48px; color:var(--dim); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   footer a { color:var(--dim); }
   @media (max-width:640px){ .wrap{padding:0 16px;} header{flex-direction:column;gap:10px;} nav{max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 4px 6px;} nav::-webkit-scrollbar{display:none;} nav a{margin:0 10px;display:inline-block;} footer{flex-direction:column;text-align:center;} }
+
+  details.more { margin:34px 0 8px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; }
+  details.more > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 24px; font-size:18px; font-weight:900; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary small { display:block; font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0; margin-top:3px; }
+  details.more > summary i { flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--g1),var(--g2)); transition:transform .2s; }
+  details.more > summary i::before { content:""; width:9px; height:9px; border-right:3px solid #0a0a0c; border-bottom:3px solid #0a0a0c; transform:rotate(45deg) translate(-2px,-2px); }
+  details.more[open] > summary i { transform:rotate(180deg); }
+  details.more[open] > summary { border-bottom:1px solid var(--line); }
+  details.more .inner { padding:0 24px 24px; background:var(--bg); }
+  details.more .inner > h2:first-child { margin-top:30px; }
+  @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -193,6 +205,9 @@
   <h2>What Jelly does</h2>
   <p>Jelly is one huge wobbling blob that drives filter, tremolo, pitch jiggle and pan wiggle from a single tempo-synced motion. Grab the blob, everything jiggles together, and it always lands on the beat.</p>
 
+  <details class="more" id="more">
+    <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
+    <div class="inner">
   <h2>Get started in 3 steps</h2>
   <div class="step"><b>1. Put Jelly on a track.</b> Bass, synths, guitars, even vocals: if it can wobble, Jelly will wobble it.</div>
   <div class="step"><b>2. Poke the blob.</b> The big jelly blob IS the control. The more it wobbles, the more your sound wobbles.</div>
@@ -211,13 +226,15 @@
   <h3>Pro tip</h3>
   <p>Automate WOBBLE from zero to full across a 4-bar transition. The track melts into jelly right before the drop, then snaps back clean.</p>
 
-
   <h2>Common questions</h2>
   <div class="knob"><b>What is a wobble effect?</b> It moves the sound in rhythm, volume, filter and pitch wiggling together, so static sounds start to bounce and breathe. Classic for wobble bass in dubstep and house, but Jelly makes pads, keys and even vocals jiggle in time with your track.</div>
   <div class="knob"><b>Is Jelly really free?</b> Yes. Enter your email and the download starts right away. Full version, no locked knobs, no trial timer.</div>
   <div class="knob"><b>What DAWs does Jelly work in?</b> Any DAW that loads VST3 or AU plugins: Ableton Live, Logic Pro, FL Studio, GarageBand, Reaper, Studio One and more.</div>
   <div class="knob"><b>Is there a Windows version of Jelly?</b> Yes. Jelly works on macOS (VST3 + AU) and Windows (VST3), code-signed on both. One download covers both platforms.</div>
   <div class="knob"><b>How do I install Jelly?</b> Run the installer and it puts the VST3 and AU files in the right folders for you. Restart your DAW, rescan plugins if needed, and it shows up like any other plugin.</div>
+
+    </div>
+  </details>
 
   <div class="cta">
     <a class="dl" href="downloads/Jelly-v1.1.0-macOS.pkg" data-mac="downloads/Jelly-v1.1.0-macOS.pkg" data-win="downloads/Jelly-v1.1.0-Windows-Setup.exe">Download Jelly Free</a>

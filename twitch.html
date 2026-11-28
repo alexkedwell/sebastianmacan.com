@@ -138,6 +138,18 @@
   .studio.playing .sound { display:none; }
   .studio .cap { color:var(--dim); font-size:15px; margin:12px 4px 0; line-height:1.55; }
   .studio .cap b { color:var(--txt); }
+
+  details.more { margin:34px 0 8px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; }
+  details.more > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 24px; font-size:18px; font-weight:900; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary small { display:block; font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0; margin-top:3px; }
+  details.more > summary i { flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--g1),var(--g2)); transition:transform .2s; }
+  details.more > summary i::before { content:""; width:9px; height:9px; border-right:3px solid #0a0a0c; border-bottom:3px solid #0a0a0c; transform:rotate(45deg) translate(-2px,-2px); }
+  details.more[open] > summary i { transform:rotate(180deg); }
+  details.more[open] > summary { border-bottom:1px solid var(--line); }
+  details.more .inner { padding:0 24px 24px; background:var(--bg); }
+  details.more .inner > h2:first-child { margin-top:30px; }
+  @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -276,9 +288,21 @@
   <p><b>Put it on a drum loop.</b> Twitch and Stutter are brothers, and together they make drum and bass.</p>
   <p>Twitch is a rack of twelve effects that all fire on the same tempo grid. Pick a RATE, then turn up what you want. HALF drops the loop to half speed. REPEAT throws in stutter fills. REVERSE plays pieces backwards. STOP is a tape stop. SCRATCH rocks the audio back and forth like a record. GATE chops a trance pattern, PUMP ducks on every beat, and FILTER, DRIVE, LIQUID and PAN shape each step. SKETCH is the draw pad.</p>
 
+  <section class="madewith">
+  <h2>Hear Twitch</h2>
+  <p>Press play.</p>
+  <div class="mw" data-src="audio/twitch_preset_tour.m4a">
+        <span class="mw-play" role="button" tabindex="0" aria-label="Play Preset Tour"><svg class="p" viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="s" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4" height="11" rx="1"/><rect x="9.5" y="2.5" width="4" height="11" rx="1"/></svg></span>
+        <div class="mw-body"><div class="mw-lbl">Made with</div><div class="mw-title">Preset Tour <span>&middot; Twitch</span></div><div class="mw-bar"><i></i></div></div>
+        <span class="mw-time">--:--</span>
+      </div>
+  </section>
+
+  <details class="more" id="more">
+    <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
+    <div class="inner">
   <h2>Zappy and the sketch pad</h2>
   <p>The cyan creature is Zappy. It twitches with whatever you touch. Hit the bolt button next to ON and a storm rolls in behind it, striking harder when the rack fires. Under it is the pad: draw 16 bars across one bar of music. TIME mode reads the audio back in time by what you drew. VOL mode turns each slot down by what you drew. FILTER mode closes the filter on each slot by what you drew. Same drawing, same result, every bar. Pick a groove from the menu above the pad to start from, or right-click the pad for tools: bigger steps, snap heights, shift, flip and undo.</p>
-
 
   <h2>Twelve effects, one grid</h2>
   <div class="bot"><b>RATE and FREE.</b> The step grid every knob fires on, 1/1 down to 1/32, or FREE in milliseconds.</div>
@@ -310,16 +334,6 @@
   <h2>Presets</h2>
   <p>14 to start: Init, Half Time, Fill Machine, Rewind, Tape Stop, DJ Hands, Trance Gate, Sidechain, Filter Dive, Fried, Jet Wash, Drum Breaker, Sketchy and Stand Back. Save unlimited of your own.</p>
 
-  <section class="madewith">
-  <h2>Hear Twitch</h2>
-  <p>Press play.</p>
-  <div class="mw" data-src="audio/twitch_preset_tour.m4a">
-        <span class="mw-play" role="button" tabindex="0" aria-label="Play Preset Tour"><svg class="p" viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg><svg class="s" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4" height="11" rx="1"/><rect x="9.5" y="2.5" width="4" height="11" rx="1"/></svg></span>
-        <div class="mw-body"><div class="mw-lbl">Made with</div><div class="mw-title">Preset Tour <span>&middot; Twitch</span></div><div class="mw-bar"><i></i></div></div>
-        <span class="mw-time">--:--</span>
-      </div>
-  </section>
-
   <h2>Common questions</h2>
   <div class="knob"><b>Is Twitch really free?</b> Yes. Enter your email and the download starts right away. Full version, no locked knobs, no trial timer.</div>
   <div class="knob"><b>Does every Twitch knob run at once?</b> Yes. Each knob is its own effect on the same grid. Turn up one, or all of them.</div>
@@ -327,6 +341,9 @@
   <div class="knob"><b>What DAWs does Twitch work in?</b> Any DAW that loads VST3 or AU plugins: Ableton Live, Logic Pro, FL Studio, GarageBand, Reaper, Studio One and more.</div>
   <div class="knob"><b>Is there a Windows version of Twitch?</b> Yes. Twitch works on macOS (VST3 + AU) and Windows (VST3), code-signed on both. One download covers both platforms.</div>
   <div class="knob"><b>How do I install Twitch?</b> Run the installer and it puts the plugin files in the right folders. Restart your DAW, rescan if needed, done.</div>
+
+    </div>
+  </details>
 
   <div class="cta">
     <a class="dl" href="downloads/Twitch-v2.1.1-macOS.pkg" data-mac="downloads/Twitch-v2.1.1-macOS.pkg" data-win="downloads/Twitch-v2.1.1-Windows-Setup.exe">Download Twitch Free</a>

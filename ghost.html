@@ -112,6 +112,18 @@
   .studio.playing .sound { display:none; }
   .studio .cap { color:var(--dim); font-size:15px; margin:12px 4px 0; line-height:1.55; }
   .studio .cap b { color:var(--txt); }
+
+  details.more { margin:34px 0 8px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden; }
+  details.more > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 24px; font-size:18px; font-weight:900; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary small { display:block; font-size:13px; font-weight:500; color:var(--dim); letter-spacing:0; margin-top:3px; }
+  details.more > summary i { flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(135deg,var(--g1),var(--g2)); transition:transform .2s; }
+  details.more > summary i::before { content:""; width:9px; height:9px; border-right:3px solid #0a0a0c; border-bottom:3px solid #0a0a0c; transform:rotate(45deg) translate(-2px,-2px); }
+  details.more[open] > summary i { transform:rotate(180deg); }
+  details.more[open] > summary { border-bottom:1px solid var(--line); }
+  details.more .inner { padding:0 24px 24px; background:var(--bg); }
+  details.more .inner > h2:first-child { margin-top:30px; }
+  @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
 </style>
 <script type="application/ld+json">
 {
@@ -236,14 +248,6 @@
   <h2>What Ghost does</h2>
   <p>Ghost freezes the last four seconds of whatever is playing and lets you play around inside the frozen sound. Pads, risers, haunted atmospheres, endless tails: all from audio you already have. It's spooky how cool this thing is.</p>
 
-  <h2>Where Ghost haunts</h2>
-  <p>Used in genres such as ambient, dark trap, horrorcore, hip hop, synthwave, riddim, dubstep, drum &amp; bass, dark techno, soundtrack, punk, metal, emo rap, and witch house.</p>
-  <div class="knob"><b>Dark trap.</b> Freeze the last note of your melody and let it hang under the 808s like fog in a graveyard.</div>
-  <div class="knob"><b>Horrorcore.</b> Freeze a vocal ad-lib, turn up REVERSE and SMEAR, and now something is whispering behind the verse. Nobody invited it.</div>
-  <div class="knob"><b>Dark techno.</b> Freeze a stab or a drone and ride the XY pad for sixteen bars. The warehouse just got colder.</div>
-  <div class="knob"><b>Ambient.</b> Turn one chord into a gloomy pad that drifts for as long as you let it. Rainy window not included.</div>
-  <div class="knob"><b>Soundtrack.</b> Freeze a string swell or a single piano note and you have the sound of someone walking down the basement stairs. Don't go down there.</div>
-
   <section class="madewith">
   <h2>Made with Ghost</h2>
   <p>Press play.</p>
@@ -253,6 +257,17 @@
         <span class="mw-time">--:--</span>
       </div>
   </section>
+
+  <details class="more" id="more">
+    <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
+    <div class="inner">
+  <h2>Where Ghost haunts</h2>
+  <p>Used in genres such as ambient, dark trap, horrorcore, hip hop, synthwave, riddim, dubstep, drum &amp; bass, dark techno, soundtrack, punk, metal, emo rap, and witch house.</p>
+  <div class="knob"><b>Dark trap.</b> Freeze the last note of your melody and let it hang under the 808s like fog in a graveyard.</div>
+  <div class="knob"><b>Horrorcore.</b> Freeze a vocal ad-lib, turn up REVERSE and SMEAR, and now something is whispering behind the verse. Nobody invited it.</div>
+  <div class="knob"><b>Dark techno.</b> Freeze a stab or a drone and ride the XY pad for sixteen bars. The warehouse just got colder.</div>
+  <div class="knob"><b>Ambient.</b> Turn one chord into a gloomy pad that drifts for as long as you let it. Rainy window not included.</div>
+  <div class="knob"><b>Soundtrack.</b> Freeze a string swell or a single piano note and you have the sound of someone walking down the basement stairs. Don't go down there.</div>
 
   <h2>Get started in 3 steps</h2>
   <div class="step"><b>1. Put Ghost on a track.</b> In your DAW, drop Ghost on any track that has sound on it: a vocal, a synth, a whole loop.</div>
@@ -269,13 +284,15 @@
   <h3>Pro tip</h3>
   <p>Freeze a vocal, go full wet, and record long passes to a new track while you ride the XY pad. Chop the best moments: instant custom pad kit.</p>
 
-
   <h2>Common questions</h2>
   <div class="knob"><b>What does a freeze effect do?</b> It captures a moment of sound and holds it forever, like pressing pause on the audio itself. Ghost freezes that moment with granular processing and haunted tape character, so a single chord or vocal breath becomes an endless, evolving pad.</div>
   <div class="knob"><b>How much is Ghost?</b> $15, one-time. Instant download after checkout. Full version, no locked knobs, no subscription.</div>
   <div class="knob"><b>What DAWs does Ghost work in?</b> Any DAW that loads VST3 or AU plugins: Ableton Live, Logic Pro, FL Studio, GarageBand, Reaper, Studio One and more. Logic and GarageBand pick up the AU version automatically.</div>
   <div class="knob"><b>Is there a Windows version of Ghost?</b> Yes. Ghost works on macOS (VST3 + AU) and Windows (VST3). One purchase covers both platforms.</div>
   <div class="knob"><b>How do I install Ghost?</b> Run the installer and it puts the VST3 and AU files in the right folders for you. Restart your DAW, rescan plugins if needed, and it shows up like any other plugin.</div>
+
+    </div>
+  </details>
 
   <div class="cta">
     <span class="dl buy" role="button" tabindex="0" data-cart-buy="ghost">Buy Ghost &middot; $15</span>

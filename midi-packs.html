@@ -95,6 +95,12 @@
   }
   .striped .dl, .striped .cartbtn.buy, .toc a.striped { background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0) 0 10px,rgba(0,0,0,.42) 10px 18px),linear-gradient(135deg,var(--g1),var(--g2)); }
   .pack.striped h2 { background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0) 0 10px,rgba(0,0,0,.42) 10px 18px),linear-gradient(135deg,#e5e7eb,#9aa0a8); }
+  /* title-first */
+  .pack, .pack.flip { grid-template-columns:1fr; max-width:720px; margin-left:auto; margin-right:auto; gap:18px; }
+  .pack .phead { text-align:center; }
+  .pack.flip .pmedia { order:0; }
+  @media (max-width:760px) { .pack .phead { text-align:left; } }
+  /* title-first:end */
   /* packsounds:css */
   .pack > * { min-width:0; }
   .psounds { margin-top:16px; }
@@ -156,6 +162,10 @@
 
 
   <section class="pack " id="hitmaker" style="--g1:#d9151f;--g2:#7a0a12;">
+    <div class="phead">
+      <div class="kind">MIDI Chord Pack Series</div>
+      <h2>HITMAKER CHORDS</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/hitmaker_poster.jpg?v=4"><source src="https://video.sebastianmacan.com/img/video/midi/hitmaker_demo.mp4?v=4" type="video/mp4"></video></div>
       <div class="vcap">Born from the same research engine as Chordsmith</div>
@@ -174,8 +184,6 @@
       <!-- packsounds:hitmaker:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">MIDI Chord Pack Series</div>
-      <h2>HITMAKER CHORDS</h2>
       <p class="tag">2,972 progressions. Every genre that charts.</p>
       <p class="desc">Hit-researched progressions across 20 genres: Pop, Trap, RnB, Drill, LoFi, House, EDM, Techno, Dubstep, Future Bass, Afrobeats, Reggaeton, Latin, KPop, Gospel, Jazz, Blues, Rock, Country and Ambient. Plus 5 mode packs for flavor hunters. Voiced like the records.</p>
       <ul>
@@ -193,6 +201,10 @@
 
 
   <section class="pack flip striped" id="clubchords" style="--g1:#9aa0a8;--g2:#3a3d42;">
+    <div class="phead">
+      <div class="kind">MIDI Chord Pack</div>
+      <h2>CLUB CHORDS 240</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/clubchords_poster.jpg?v=2"><source src="https://video.sebastianmacan.com/img/video/midi/clubchords_demo.mp4?v=2" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -207,8 +219,6 @@
       <!-- packsounds:clubchords:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">MIDI Chord Pack</div>
-      <h2>CLUB CHORDS 240</h2>
       <p class="tag">Chords for the dancefloor.</p>
       <p class="desc">240 progressions built for club music: House, Techno, Dubstep, Future Bass, Drum & Bass, UK Garage. 40 per genre, voiced the way each scene actually plays them.</p>
       <ul>
@@ -226,6 +236,10 @@
   </section>
 
   <section class="pack " id="tears" style="--g1:#a855f7;--g2:#6d28d9;">
+    <div class="phead">
+      <div class="kind">MIDI Chord Pack</div>
+      <h2>TEARS</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/tears_poster.jpg?v=2"><source src="https://video.sebastianmacan.com/img/video/midi/tears_demo.mp4?v=2" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -248,8 +262,6 @@
       <!-- packsounds:tears:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">MIDI Chord Pack</div>
-      <h2>TEARS</h2>
       <p class="tag">Beautiful minor progressions. Get emotional.</p>
       <p class="desc">1,008 MIDI files. The 42 most beautiful minor-key progressions in electronic music, pulled from ambient, downtempo, future bass, liquid DnB and film score. Voiced to melt: 9ths, add9s, sus2s, voice-led so every chord flows into the next.</p>
       <ul>
@@ -267,6 +279,10 @@
   </section>
 
   <section class="pack " id="soulchords" style="--g1:#ffd45c;--g2:#c8791c;">
+    <div class="phead">
+      <div class="kind">MIDI Chord Pack</div>
+      <h2>SOUL CHORDS 240</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/soulchords_poster.jpg?v=2"><source src="https://video.sebastianmacan.com/img/video/midi/soulchords_demo.mp4?v=2" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -281,8 +297,6 @@
       <!-- packsounds:soulchords:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">MIDI Chord Pack</div>
-      <h2>SOUL CHORDS 240</h2>
       <p class="tag">The rich stuff. 9ths, 11ths, church.</p>
       <p class="desc">240 progressions dripping with soul: Neo-Soul, Gospel, Jazz, Blues, Motown, Funk. Extended voicings, turnarounds and walkups straight from the source.</p>
       <ul>
@@ -300,6 +314,10 @@
   </section>
 
   <section class="pack flip" id="ionian" style="--g1:#c8ff4a;--g2:#22e5ff;">
+    <div class="phead">
+      <div class="kind">Modal Series</div>
+      <h2>IONIAN MODE 48</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/ionian_poster.jpg?v=2"><source src="https://video.sebastianmacan.com/img/video/midi/ionian_demo.mp4?v=2" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -314,8 +332,6 @@
       <!-- packsounds:ionian:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series</div>
-      <h2>IONIAN MODE 48</h2>
       <p class="tag">Pure major. The sound of every anthem chorus ever written.</p>
       <p class="desc">48 progressions in pure major, the brightest flavor in the case. Anthem choruses, singalong ballads, most of pop history. Every loop lands the mode's signature color.</p>
       <ul>
@@ -333,6 +349,10 @@
   </section>
 
   <section class="pack " id="dorian" style="--g1:#39e6d0;--g2:#4a90ff;">
+    <div class="phead">
+      <div class="kind">Modal Series</div>
+      <h2>DORIAN MODE 48</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/dorian_poster.jpg"><source src="https://video.sebastianmacan.com/img/video/midi/dorian_demo.mp4" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -347,8 +367,6 @@
       <!-- packsounds:dorian:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series</div>
-      <h2>DORIAN MODE 48</h2>
       <p class="tag">Minor with hope. Groovy, cool, never fully sad.</p>
       <p class="desc">48 progressions in the mode of French house, classic funk and moody synth-pop. Minor that grooves instead of mopes, with the raised sixth doing the magic.</p>
       <ul>
@@ -366,6 +384,10 @@
   </section>
 
   <section class="pack flip" id="phrygian" style="--g1:#ff3d5a;--g2:#8b0000;">
+    <div class="phead">
+      <div class="kind">Modal Series</div>
+      <h2>PHRYGIAN MODE 48</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/phrygian_poster.jpg"><source src="https://video.sebastianmacan.com/img/video/midi/phrygian_demo.mp4" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -380,8 +402,6 @@
       <!-- packsounds:phrygian:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series</div>
-      <h2>PHRYGIAN MODE 48</h2>
       <p class="tag">Dark Spanish menace. Villain energy.</p>
       <p class="desc">48 progressions with the flat-2 knife edge: dark techno, trap and trance menace, flamenco fire. The mode you reach for when a track needs a threat.</p>
       <ul>
@@ -399,6 +419,10 @@
   </section>
 
   <section class="pack " id="lydian" style="--g1:#c084fc;--g2:#7dd8ff;">
+    <div class="phead">
+      <div class="kind">Modal Series</div>
+      <h2>LYDIAN MODE 48</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/lydian_poster.jpg"><source src="https://video.sebastianmacan.com/img/video/midi/lydian_demo.mp4" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -413,8 +437,6 @@
       <!-- packsounds:lydian:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series</div>
-      <h2>LYDIAN MODE 48</h2>
       <p class="tag">Floating, dreamlike major. The melodic house secret weapon.</p>
       <p class="desc">48 progressions that float: Melodic house territory, film scores, that raised-4 shimmer that makes a chord sound like it's levitating.</p>
       <ul>
@@ -432,6 +454,10 @@
   </section>
 
   <section class="pack flip" id="mixolydian" style="--g1:#ff8c42;--g2:#ffd84a;">
+    <div class="phead">
+      <div class="kind">Modal Series</div>
+      <h2>MIXOLYDIAN MODE 48</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/mixolydian_poster.jpg"><source src="https://video.sebastianmacan.com/img/video/midi/mixolydian_demo.mp4" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -446,8 +472,6 @@
       <!-- packsounds:mixolydian:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series</div>
-      <h2>MIXOLYDIAN MODE 48</h2>
       <p class="tag">Major with a rebel flat seven. Rock, funk and festival gold.</p>
       <p class="desc">48 progressions in the mode of southern rock, stadium pop and radio swagger. Major that swaggers, powered by the flat-7.</p>
       <ul>
@@ -465,6 +489,10 @@
   </section>
 
   <section class="pack " id="aeolian" style="--g1:#7b8cff;--g2:#3d4a8f;">
+    <div class="phead">
+      <div class="kind">Modal Series</div>
+      <h2>AEOLIAN MODE 48</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/aeolian_poster.jpg"><source src="https://video.sebastianmacan.com/img/video/midi/aeolian_demo.mp4" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -479,8 +507,6 @@
       <!-- packsounds:aeolian:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series</div>
-      <h2>AEOLIAN MODE 48</h2>
       <p class="tag">Natural minor. The emotional workhorse of modern music.</p>
       <p class="desc">48 progressions in natural minor: Hip-hop anthems, tearjerker ballads, every sad banger ever. The workhorse, done right.</p>
       <ul>
@@ -498,6 +524,10 @@
   </section>
 
   <section class="pack flip" id="locrian" style="--g1:#e8e8f0;--g2:#6b21a8;">
+    <div class="phead">
+      <div class="kind">Modal Series</div>
+      <h2>LOCRIAN MODE 48</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/locrian_poster.jpg"><source src="https://video.sebastianmacan.com/img/video/midi/locrian_demo.mp4" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -512,8 +542,6 @@
       <!-- packsounds:locrian:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series</div>
-      <h2>LOCRIAN MODE 48</h2>
       <p class="tag">The forbidden mode. Almost nobody writes in it. We did.</p>
       <p class="desc">48 progressions in the mode theory teachers warn you about. Unstable, unresolved, unforgettable. Industrial menace, prog experiments, you next.</p>
       <ul>
@@ -531,6 +559,10 @@
   </section>
 
   <section class="pack " id="allmodes" style="--g1:#ff3d5a;--g2:#39e6d0;">
+    <div class="phead">
+      <div class="kind">Modal Series Bundle</div>
+      <h2>ALL 7 MODES · 336</h2>
+    </div>
     <div class="pmedia">
       <div class="vslot live"><video autoplay muted loop playsinline preload="metadata" poster="https://video.sebastianmacan.com/img/video/midi/allmodes_poster.jpg"><source src="https://video.sebastianmacan.com/img/video/midi/allmodes_demo.mp4" type="video/mp4"></video></div>
       <div class="vcap">Real progressions straight from the pack, playing on loop</div>
@@ -549,8 +581,6 @@
       <!-- packsounds:allmodes:end -->
     </div>
     <div class="pinfo">
-      <div class="kind">Modal Series Bundle</div>
-      <h2>ALL 7 MODES · 336</h2>
       <p class="tag">The complete modal toolkit. Who else even makes this?</p>
       <p class="desc">Every mode pack in one download: all 7 modes, 48 progressions each, 336 total. The whole rest of the candy case.</p>
       <ul>

@@ -112,21 +112,21 @@
   details.more .inner { padding:0 24px 24px; background:var(--bg); }
   details.more .inner > h2:first-child { margin-top:30px; }
   @media (max-width:560px) { details.more > summary { padding:18px 16px; } details.more .inner { padding:0 12px 16px; } }
-  .vpair { display:grid; grid-template-columns:1fr 1fr; column-gap:20px; max-width:920px; margin:34px auto 6px; }
-  .vpair .studio { display:grid; grid-template-rows:subgrid; grid-row:span 3; margin:0; max-width:none; }
-  .vpair .studio + .studio { margin-top:0; }
-  .vpair .studio .label { align-self:end; }
-  .vpair .studio .frame { align-self:start; border-radius:16px; }
-  .vpair .studio .play span { width:60px; height:60px; }
-  .vpair .studio .play span::before { border-width:11px 0 11px 19px; margin-left:5px; }
+  .vpair { max-width:620px; margin:34px auto 6px; }
+  .vpair .studio { margin:0; max-width:none; }
+  .vpair .studio + .studio { margin-top:26px; }
+  .vpair .studio .frame { border-radius:16px; }
+  .vpair .studio .play span { width:68px; height:68px; }
+  .vpair .studio .play span::before { border-width:12px 0 12px 21px; margin-left:5px; }
   .vpair .studio .cap { font-size:14px; }
   @media (max-width:640px) {
-    .vpair { column-gap:10px; }
-    .vpair .studio .label { font-size:10px; letter-spacing:.1em; gap:0; margin-bottom:8px; } .vpair .studio .label::after { display:none; }
+    .vpair { max-width:88%; }
+    .vpair .studio + .studio { margin-top:20px; }
+    .vpair .studio .label { font-size:10.5px; letter-spacing:.1em; margin-bottom:8px; }
     .vpair .studio .frame { border-radius:12px; }
-    .vpair .studio .play span { width:44px; height:44px; } .vpair .studio .play span::before { border-width:8px 0 8px 14px; margin-left:4px; }
-    .vpair .studio .sound { display:none; }
-    .vpair .studio .cap { font-size:12.5px; margin:8px 2px 0; line-height:1.45; }
+    .vpair .studio .play span { width:52px; height:52px; } .vpair .studio .play span::before { border-width:9px 0 9px 16px; margin-left:4px; }
+    .vpair .studio .sound { font-size:9px; padding:4px 7px; top:9px; right:9px; }
+    .vpair .studio .cap { font-size:13px; margin:8px 2px 0; }
   }
 </style>
 <script type="application/ld+json">
@@ -174,14 +174,6 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. With the transport stopped it runs on its own clock. Pick FREE in RATE and it ignores the tempo altogether. Jam on it live."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "I have an older Stutter. What changes?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Five knobs were swapped for LENGTH, ROLL, FADE, SNIP and CRUSH. Projects and presets that used the old five will not sound the same, so keep your old installer if a song depends on it."
      }
     },
     {
@@ -310,7 +302,6 @@
   <h2>Common questions</h2>
   <div class="knob"><b>Is Stutter really free?</b> Yes. Enter your email and the download starts right away. Full version, no locked knobs, no trial timer.</div>
   <div class="knob"><b>Does Stutter work without the transport running?</b> Yes. With the transport stopped it runs on its own clock. Pick FREE in RATE and it ignores the tempo altogether. Jam on it live.</div>
-  <div class="knob"><b>I have an older Stutter. What changes?</b> Five knobs were swapped for LENGTH, ROLL, FADE, SNIP and CRUSH. Projects and presets that used the old five will not sound the same, so keep your old installer if a song depends on it.</div>
   <div class="knob"><b>What DAWs does Stutter work in?</b> Any DAW that loads VST3 or AU plugins: Ableton Live, Logic Pro, FL Studio, GarageBand, Reaper, Studio One and more.</div>
   <div class="knob"><b>Is there a Windows version of Stutter?</b> Yes. Stutter works on macOS (VST3 + AU) and Windows (VST3), code-signed on both. One download covers both platforms.</div>
   <div class="knob"><b>How do I install Stutter?</b> Run the installer and it puts the plugin files in the right folders. Restart your DAW, rescan if needed, done.</div>

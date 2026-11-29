@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Screen check · Sebastian Macan</title>
+<style>
+  body { margin:0; background:#0a0a0c; color:#f2f2f4; font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+  .w { max-width:640px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:24px; margin:0 0 4px; } p.s { color:#9a9aa6; margin:0 0 18px; font-size:14px; }
+  video { display:block; width:100%; border-radius:12px; background:#111; aspect-ratio:1600/456; object-fit:cover; }
+  table { width:100%; border-collapse:collapse; margin-top:18px; font-size:15px; }
+  td { padding:9px 8px; border-bottom:1px solid #24242c; vertical-align:top; } td:first-child { color:#9a9aa6; width:38%; }
+  #verdict { margin-top:18px; padding:14px 16px; border-radius:12px; font-weight:800; font-size:17px; background:#16161c; }
+  .ok { color:#39e6d0; } .mid { color:#ffd84a; } .bad { color:#ff5c7a; }
+</style></head><body><div class="w">
+<h1>Screen check</h1>
+<p class="s">Leave this page open for 10 seconds, then send a screenshot of it.</p>
+<video autoplay muted loop playsinline poster="img/bundles/dnb_banner_wide_hd.jpg?v=1"><source src="https://video.sebastianmacan.com/img/video/dnb_calm_6_wide_hd.mp4?v=1" type="video/mp4"></video>
+<div id="verdict">Measuring&hellip;</div>
+<table id="t"></table>
+</div>
+<script src="js/loops.js?v=4"></script>
+<script>
+(function(){
+  var rows = [], t = document.getElementById('t');
+  function row(k, v){ rows.push([k, v]); t.innerHTML = rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + String(r[1]).replace(/</g, '&lt;') + '</td></tr>'; }).join(''); }
+  var gpu = 'not available', soft = false;
+  try { var c = document.createElement('canvas'), gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (gl) { var e = gl.getExtension('WEBGL_debug_renderer_info'); gpu = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }
+    else gpu = 'graphics acceleration is OFF';
+  } catch (x) {}
+  soft = /swiftshader|llvmpipe|basic render|software/i.test(gpu) || /OFF$/.test(gpu);
+  var ua = navigator.userAgent, br = (/Edg\/[\d.]+/.exec(ua) || /Chrome\/[\d.]+/.exec(ua) || /Firefox\/[\d.]+/.exec(ua) || /Version\/[\d.]+ .*Safari/.exec(ua) || ['unknown'])[0];
+  var os = (/Windows NT [\d.]+/.exec(ua) || /Mac OS X [\d_]+/.exec(ua) || /Android [\d.]+/.exec(ua) || /iPhone OS [\d_]+/.exec(ua) || ['unknown'])[0];
+  row('Browser', br); row('System', os);
+  row('Graphics chip', gpu + (soft ? '  (no graphics acceleration)' : ''));
+  row('Memory', navigator.deviceMemory ? navigator.deviceMemory + ' GB or more' : 'not reported');
+  row('Processor threads', navigator.hardwareConcurrency || 'not reported');
+  row('Screen', screen.width + ' x ' + screen.height + ', window ' + innerWidth + ' x ' + innerHeight + ', zoom/scale ' + (window.devicePixelRatio || 1).toFixed(2));
+  var n = 0, t0 = 0, worst = 0, last = 0, secs = [];
+  requestAnimationFrame(function f(now){
+    if (!t0) { t0 = now; last = now; }
+    worst = Math.max(worst, now - last); last = now; n++;
+    if (now - t0 >= 1000) { secs.push(Math.round(n * 1000 / (now - t0))); n = 0; t0 = now; }
+    if (secs.length < 10) return requestAnimationFrame(f);
+    var s = secs.slice(2).sort(function(a, b){ return a - b; }), med = s[s.length >> 1], low = s[0];
+    row('Pictures per second', 'typical ' + med + ', lowest ' + low + ', longest freeze ' + Math.round(worst) + ' ms');
+    var v = document.querySelector('video');
+    row('Test loop', v._off ? 'still picture (light mode)' : (v.paused ? 'not playing' : 'playing, ' + v.videoWidth + ' x ' + v.videoHeight));
+    var sh = null; try { sh = JSON.parse(localStorage.getItem('sm_shake')); } catch (x) {}
+    row('Page shake seen', sh ? 'YES: ' + sh.px + ' px jumps on ' + sh.page + ' at ' + sh.when.slice(0, 16).replace('T', ' ') + ' (window ' + sh.w + ' wide)' : 'no');
+    row('Light mode', window.smLoops && window.smLoops.lite ? 'ON (' + window.smLoops.why + ')' : 'off');
+    var el = document.getElementById('verdict');
+    if (soft) { el.className = 'bad'; el.textContent = 'This browser has graphics acceleration off. Video loops will struggle.'; }
+    else if (low < 18) { el.className = 'bad'; el.textContent = 'This computer is struggling with the video (' + low + ' pictures a second).'; }
+    else if (med < 45) { el.className = 'mid'; el.textContent = 'Keeping up, but not smooth (' + med + ' pictures a second).'; }
+    else { el.className = 'ok'; el.textContent = 'This computer handles the site fine (' + med + ' pictures a second).'; }
+  });
+})();
+</script></body></html>

@@ -1,20 +1,31 @@
-// Silent UI loops (video[autoplay][muted]) on every page.  v3, Nov 29 2026.
+// Silent UI loops (video[autoplay][muted]) on every page.  v4, Nov 29 2026.
 // 1. A loop only downloads when it is close to the screen, and is dropped again once it is far away.
-//    Before this, every loop on the page (39 on the home page) was downloaded and held in memory at once.
-//    Weaker laptops and phones ran out of video memory: white flashes, the page reloading, loops missing.
+//    Before v3, every loop on the page (39 on the home page) was downloaded and held in memory at once.
 // 2. Only the loops that are on screen play. Phones cap how many videos can play at once.
 // 3. Browsers pause these videos by themselves (tab or app switch, coming back to the page,
 //    iPhone Low Power Mode). Anything on screen is restarted when the page is shown again
 //    and on the next touch, click or scroll.
+// 4. LIGHT MODE (v4): on a computer that cannot keep up, the loops become still pictures for the rest of the visit.
+//    - automatic: the page is drawing fewer than 18 pictures a second for 5 seconds in a row while a loop plays
+//    - by hand:   add ?lite=1 to any page address (stills), ?lite=0 (loops always, never automatic)
+//    The choice lasts for the browser tab's visit only (sessionStorage 'sm_lite'), never longer.
 // Videos with a play button (no autoplay attribute) are never touched.
 (function(){
+  var KEY = 'sm_lite';
+  function store(v){ try { if (v === null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, v); } catch (_) {} }
+  function stored(){ try { return sessionStorage.getItem(KEY); } catch (_) { return null; } }
+  var q = /[?&]lite=(1|0|auto)\b/.exec(location.search), forceWatch = false;
+  if (q) { if (q[1] === 'auto') { store(null); forceWatch = true; } else store(q[1] === '1' ? 'on' : 'never'); }
+  var lite = stored() === 'on' || stored() === 'auto-on';
+  window.smLoops = { lite: lite, why: lite ? stored() : '', fps: null };
+
   function init(){
     var vids = Array.prototype.slice.call(document.querySelectorAll('video[autoplay][muted]'));
     if (!vids.length) return;
     var hasIO = 'IntersectionObserver' in window;
-    function start(v){ if (v._off) return; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+    function start(v){ if (lite || v._off) return; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
     function resume(){
-      if (document.hidden) return;
+      if (document.hidden || lite) return;
       vids.forEach(function(v){ if (!hasIO || v._onscreen) start(v); });
     }
     function box(v){ var r = v.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }
@@ -29,13 +40,19 @@
       v.load(); v._off = true;
       var after = box(v);
       // if the card would change size without its video (no poster of the same shape), leave this one loaded
-      if (Math.abs(after[0] - before[0]) > 1 || Math.abs(after[1] - before[1]) > 1) { restore(v); v._keep = true; }
+      if (Math.abs(after[0] - before[0]) > 1 || Math.abs(after[1] - before[1]) > 1) { restore(v, true); v._keep = true; }
     }
-    function restore(v){
-      if (!v._off) return;
+    function restore(v, always){
+      if (!v._off || (lite && !always)) return;
       Array.prototype.forEach.call(v.querySelectorAll('source[data-loop-src]'), function(s){ s.setAttribute('src', s.getAttribute('data-loop-src')); s.removeAttribute('data-loop-src'); });
       v._off = false; v.load();
     }
+    function goLite(why){
+      if (lite) return;
+      lite = true; window.smLoops.lite = true; window.smLoops.why = why;
+      vids.forEach(function(v){ v.autoplay = false; v.pause(); unload(v); });
+    }
+    if (lite) { lite = false; goLite(window.smLoops.why); }
     if (hasIO) {
       vids.forEach(function(v){ v.autoplay = false; v._near = false; v._onscreen = false; });
       // close to the screen = downloaded and ready; far away = dropped
@@ -63,6 +80,53 @@
     window.addEventListener('scroll', soon, { passive: true });
     document.addEventListener('touchend', resume, { passive: true });
     document.addEventListener('click', resume);
+
+    // ---- struggling-computer watch ----
+    // Robots (our own screenshot and recording tools) are never switched to stills unless ?lite=auto asks for the watch.
+    if (lite || stored() === 'never' || !window.requestAnimationFrame) return;
+    if (navigator.webdriver && !forceWatch) return;
+    var t0 = 0, n = 0, bad = 0, lastFrame = 0;
+    function playing(){ for (var i = 0; i < vids.length; i++) if (!vids[i].paused && !vids[i]._off) return true; return false; }
+    function reset(now){ t0 = now; n = 0; }
+    document.addEventListener('visibilitychange', function(){ bad = 0; t0 = 0; });
+    setTimeout(function(){
+      requestAnimationFrame(function frame(now){
+        if (lite) return;
+        // a gap of over a second = the tab was in the background or the computer slept: not a verdict on the graphics
+        if (!t0 || document.hidden || now - lastFrame > 1000) { reset(now); bad = 0; }
+        lastFrame = now; n++;
+        if (now - t0 >= 1000) {
+          var fps = n * 1000 / (now - t0); window.smLoops.fps = Math.round(fps);
+          if (playing() && fps < 18) bad++; else bad = 0;
+          reset(now);
+          if (bad >= 5) { store('auto-on'); goLite('auto-on'); return; }
+        }
+        requestAnimationFrame(frame);
+      });
+    }, 4000);
   }
+
+  // ---- shake watch (v4) ----
+  // LR's laptop, Nov 29 2026: the page flipped between two positions on every picture while nobody touched it.
+  // If the scroll position goes A, B, A, B, A, B with no wheel, touch or key press, write it down (shown on /check.html)
+  // and stop the browser from re-anchoring the page, which is the usual engine behind that kind of loop.
+  (function(){
+    var seq = [], lastInput = 0, done = false;
+    function input(){ lastInput = Date.now(); }
+    ['wheel', 'touchstart', 'touchmove', 'keydown', 'mousedown', 'pointerdown'].forEach(function(e){ window.addEventListener(e, input, { passive: true, capture: true }); });
+    window.addEventListener('scroll', function(){
+      if (done) return;
+      var now = Date.now(), y = Math.round(window.scrollY || window.pageYOffset || 0);
+      if (now - lastInput < 400) { seq.length = 0; return; }
+      seq.push([y, now]); if (seq.length > 8) seq.shift();
+      if (seq.length < 8 || now - seq[0][1] > 1500) return;
+      var A = seq[0][0], B = seq[1][0]; if (A === B || Math.abs(A - B) > 200) return;
+      for (var i = 0; i < 8; i++) if (seq[i][0] !== (i % 2 ? B : A)) return;
+      done = true;
+      document.documentElement.style.overflowAnchor = 'none';
+      window.smLoops.shake = Math.abs(A - B);
+      try { localStorage.setItem('sm_shake', JSON.stringify({ px: Math.abs(A - B), at: y, page: location.pathname, when: new Date().toISOString(), w: window.innerWidth })); } catch (_) {}
+    }, { passive: true });
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

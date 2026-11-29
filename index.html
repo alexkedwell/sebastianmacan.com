@@ -163,7 +163,7 @@
   .bundlegrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-top:16px; }
   .bundle { border:1px solid var(--line); background:var(--card); border-radius:18px; overflow:hidden; position:relative; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; display:flex; flex-direction:column; }
   .bundle:hover { transform:translateY(-6px); border-color:var(--g1); box-shadow:0 18px 60px var(--shadow); }
-  .bundle img { display:block; width:100%; height:auto; }
+  .bundle img { display:block; width:100%; height:auto; aspect-ratio:7/5; }
   .bundle video.bart { display:block; width:100%; height:auto; aspect-ratio:7/5; object-fit:cover; background:#0c0a16; }
   .bundle .binner { padding:20px 24px 24px; display:flex; flex-direction:column; flex:1; }
   .bundle h3 { font-size:26px; font-weight:900; letter-spacing:-.02em; background:linear-gradient(135deg,var(--g1),var(--g2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
@@ -291,6 +291,7 @@
   .featbanner.dnbban .see { color:#fff; font-size:14px; font-weight:700; text-decoration:none; text-shadow:0 1px 10px rgba(8,5,22,.9); }
   .featbanner.dnbban .see:hover { text-decoration:underline; }
   @media (max-width:720px) { .featbanner .stage img.vwide { display:none; } .featbanner .stage img.vtall { display:block; object-position:center top; } }
+  @media (max-width:720px) { .featbanner.dnbban { background:#060511; } .featbanner.dnbban .stage video.vtall { inset:0 auto auto -7.18%; width:114.36%; height:auto; aspect-ratio:9/16; } }
   @media (prefers-reduced-motion:reduce) { .card.candyad .candy, .card.candyad .toy, .card.candyad .balloon { animation:none; } }
   .candystage { position:relative; aspect-ratio:1/1; overflow:hidden; }
   .candystage img { position:absolute; display:block; user-select:none; -webkit-user-drag:none; }
@@ -1084,7 +1085,7 @@ document.querySelectorAll('.feat .dl[data-dl]').forEach(function(btn){
 });
 </script>
 <script src="js/madewith.js?v=r1118"></script>
-<script src="js/loops.js?v=2" defer></script>
+<script src="js/loops.js?v=3" defer></script>
 <script src="js/wormhole.js?v=1" defer></script>
   <script>
   (function(){var c=document.getElementById('candyad');if(!c)return;

@@ -69,6 +69,10 @@
     background:linear-gradient(135deg,var(--g1),var(--g2)); box-shadow:0 6px 26px rgba(0,0,0,.4); transition:transform .15s; }
   .dl:hover { transform:translateY(-2px) scale(1.02); }
   .idl { font-size:14px; padding:10px 22px; }
+  /* same-size buy buttons, LR Nov 30 2026 */
+  .item .iprice { display:none; }
+  .item .idl { box-sizing:border-box; width:270px; text-align:center; padding-left:10px; padding-right:10px; }
+  @media (max-width:640px){ .item .idl { width:100%; } }
   .cta { text-align:center; margin:34px 0 8px; }
   .cta .dl { font-size:17px; padding:16px 44px; }
   .cta.end .cartrow { margin-top:18px; }

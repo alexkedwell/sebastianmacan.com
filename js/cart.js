@@ -639,6 +639,9 @@
     }).join('');
     if (!chips) return;
     wrap.innerHTML = chips;
+    /* Dec 1 2026: a page can place the chips itself with <div data-chips-here></div> (Chordsmith: above More Info) */
+    var spot = document.querySelector('[data-chips-here]');
+    if (spot) { wrap.style.margin = '18px auto'; spot.appendChild(wrap); return; }
     var meta = cta.querySelector('.meta');
     if (meta) cta.insertBefore(wrap, meta); else cta.appendChild(wrap);
   }

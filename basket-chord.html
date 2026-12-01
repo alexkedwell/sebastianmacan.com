@@ -82,6 +82,8 @@
   footer { border-top:1px solid var(--line); margin-top:72px; padding:32px 0 48px; color:var(--dim); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   footer a { color:var(--dim); }
   @media (max-width:640px){ .wrap{padding:0 16px;} header{flex-direction:column;gap:10px;} footer{flex-direction:column;text-align:center;} .iact{width:100%;justify-content:space-between;} }
+  /* buy button stays on the row, right side (Alex Dec 1 2026) */
+  @media (min-width:641px){ .item { flex-wrap:nowrap; } .item .iinfo { flex:1 1 auto; min-width:0; } .item .iact { flex:none; } }
 </style>
 </head>
 <body>

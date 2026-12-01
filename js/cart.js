@@ -176,19 +176,19 @@
     '.smad{margin:44px auto 10px;max-width:720px;text-align:left;--a1:#39e6d0;--a2:#60a5fa;}',
     '.smad a.box{display:block;text-decoration:none;color:#f2f2f4;border:1px solid #222228;background:#141418;border-radius:16px;overflow:hidden;transition:transform .2s ease,border-color .2s ease;}',
     '.smad a.box:hover{transform:translateY(-2px);border-color:var(--a1);}',
-    '.smad .w{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;}',
-    '.smad img{flex:none;width:112px;height:auto;aspect-ratio:7/5;border-radius:10px;display:block;}',
+    '.smad .w{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 18px;}',
+    '.smad img{display:none;}',
     '.smad .ttl,.smad .btn{display:none;}',
     '.smad .add{font-weight:800;font-size:14.5px;line-height:1.5;}',
     '.smad .add .sv{color:#39e6d0;}',
     '.smad .by{color:#8a8a94;font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.5;}',
     '.smad .arrow{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0a0c;font-weight:900;font-size:18px;line-height:34px;text-align:center;}',
-    '@media (max-width:420px){.smad img{width:88px;}.smad .add{font-size:13.5px;}.smad .by{font-size:11.5px;}}',
-    '@media (max-width:349px){.smad .w{gap:10px;padding:8px 10px 8px 8px;}.smad img{width:70px;}.smad .add{font-size:12.5px;}.smad .by{font-size:10.5px;}.smad .arrow{width:28px;height:28px;line-height:28px;}}',
+    '@media (max-width:420px){.smad .add{font-size:14px;}.smad .by{font-size:12px;}}',
+    '@media (max-width:349px){.smad .w{gap:10px;padding:12px 12px 12px 14px;}.smad .add{font-size:13px;}.smad .by{font-size:10.4px;}.smad .arrow{width:30px;height:30px;line-height:30px;}}',
     '@media (min-width:700px){',
     ' .smad a.box{border:0;padding:1.5px;border-radius:18px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 44px rgba(57,230,208,.20);}',
     ' .smad .w{background:#101014;border-radius:17px;overflow:hidden;gap:0;padding:0;}',
-    ' .smad img{width:50%;border-radius:0;}',
+    ' .smad img{display:block;flex:none;width:50%;height:auto;aspect-ratio:7/5;border-radius:0;}',
     ' .smad .in{flex:1;padding:18px 22px 22px;text-align:center;}',
     ' .smad .ttl{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.3;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}',
     ' .smad .add{font-size:15px;margin-top:10px;}',
@@ -667,8 +667,11 @@
     }).join('');
     if (!chips) return;
     wrap.innerHTML = chips;
-    var meta = cta.querySelector('.meta');
-    if (meta) cta.insertBefore(wrap, meta); else cta.appendChild(wrap);
+    /* Dec 1 2026: <div class="cta" data-no-chip> = no chip under the Buy button (the page shows the basket ad at the bottom instead) */
+    if (!cta.hasAttribute('data-no-chip')) {
+      var meta = cta.querySelector('.meta');
+      if (meta) cta.insertBefore(wrap, meta); else cta.appendChild(wrap);
+    }
     /* Dec 1 2026 (Alex): basket AD at the bottom of the page. Opt in with
        <div data-basket-ad="<basket picture>" style="--a1:<colour>;--a2:<colour>"></div>.
        Same basket and same numbers as the chip above. Phones = slim strip, computers = glow banner. */

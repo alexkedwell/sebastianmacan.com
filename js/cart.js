@@ -172,6 +172,10 @@
     '.smchip.two{border-radius:16px;padding:9px 16px;text-align:center;line-height:1.5;}',
     '.smchip .by{font-size:11.5px;color:#8a8a94;font-weight:600;}',
     '.smchips{gap:8px 10px;}',
+    '.smchip.two.pic{display:inline-flex;align-items:center;gap:12px;text-align:left;padding:8px 18px 8px 8px;border-color:#2f2f3a;background:#14141a;color:#f2f2f4;}',
+    '.smchip.two.pic img{flex:none;width:58px;height:42px;object-fit:cover;border-radius:9px;box-shadow:0 0 0 1px #2f2f3a;}',
+    '@media (max-width:389px){.smchip.two.pic{gap:9px;padding:7px 12px 7px 7px;font-size:11.5px;}.smchip.two.pic img{width:46px;height:34px;}.smchip.two.pic .by{font-size:10.5px;}}',
+    '@media (max-width:349px){.smchip.two.pic{gap:8px;padding:6px 10px 6px 6px;}.smchip.two.pic img{width:40px;height:30px;}.smchip.two.pic .by{font-size:9.6px;}}',
     /* product-page "Also in" chips */
     '.smchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:640px;font-size:12px;color:#8a8a94;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;}',
     '.smchips .lbl{font-weight:700;margin-right:2px;}',
@@ -644,6 +648,12 @@
     }).join('');
     if (!chips) return;
     wrap.innerHTML = chips;
+    /* Dec 1 2026 trial (Chordsmith only): <div class="cta" data-chip-pic="img/..."> puts that picture in front of the words */
+    var pic = cta.getAttribute('data-chip-pic'), chip = wrap.querySelector('.smchip');
+    if (pic && chip) {
+      chip.className += ' pic';
+      chip.innerHTML = '<img src="' + pic + '" alt="" width="58" height="42"><span>' + chip.innerHTML + '</span>';
+    }
     var meta = cta.querySelector('.meta');
     if (meta) cta.insertBefore(wrap, meta); else cta.appendChild(wrap);
   }

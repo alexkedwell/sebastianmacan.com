@@ -52,6 +52,8 @@
   footer { border-top:1px solid var(--line); margin-top:64px; padding:32px 0 48px; color:var(--dim); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
   footer a { color:var(--dim); }
   @media (max-width:640px){ .wrap{padding:0 16px;} header{flex-direction:column;gap:10px;} nav{max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 4px 6px;} nav::-webkit-scrollbar{display:none;} nav a{margin:0 10px;display:inline-block;} footer{flex-direction:column;text-align:center;} }
+  /* whole menu fits on phones, Nov 30 2026 (not under 360: Alex keeps the slider there) */
+  @media (min-width:360px) and (max-width:640px){ header nav{display:flex;justify-content:space-between;width:100%;max-width:390px;} header nav a, header nav #smcart-tab{margin:0 !important;flex:0 0 auto;} }
 </style>
 </head>
 <body>

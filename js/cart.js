@@ -505,7 +505,8 @@
       s.onload = function () {
         try {
           if (PADDLE_ENV === 'sandbox') window.Paddle.Environment.set('sandbox');
-          window.Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN, eventCallback: onPaddleEvent });
+          window.Paddle.Initialize({ token: PADDLE_CLIENT_TOKEN, eventCallback: onPaddleEvent,
+            checkout: { settings: { displayMode: 'overlay', theme: 'dark', locale: 'en' } } });
           resolve(window.Paddle);
         } catch (e) { reject(e); }
       };
@@ -527,6 +528,10 @@
     try { render(); } catch (e) {}
     setTimeout(function () { window.location.href = 'https://dl.sebastianmacan.com/claim?txn=' + id; }, 1500);
   }
+
+  /* Paddle's "Continue checkout" email link lands on our page as ?_ptxn=txn_... : loading Paddle here makes it
+     reopen that unfinished checkout instead of leaving the buyer on a plain page. (LR, Nov 30 2026) */
+  if (/[?&]_ptxn=txn_[a-z0-9]+/.test(window.location.search)) loadPaddle().catch(function () {});
 
   function checkout(ids) {
     if (!ids.length) return;

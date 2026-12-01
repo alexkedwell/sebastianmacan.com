@@ -627,6 +627,11 @@
     if (!CATALOG[id] || BASKETS[id]) return;
     var bids = basketsOf(id);
     if (!bids.length) return;
+    /* Dec 1 2026 (Alex): ONE chip only, the basket that costs the least on top of this product.
+       Tie = the basket listed first. */
+    bids = bids.filter(function (bid) { return CATALOG[bid].cents - CATALOG[id].cents > 0; });
+    if (!bids.length) return;
+    bids = [bids.reduce(function (best, bid) { return CATALOG[bid].cents < CATALOG[best].cents ? bid : best; })];
     var wrap = document.createElement('div');
     wrap.className = 'smchips';
     var chips = bids.map(function (bid) {
@@ -639,9 +644,6 @@
     }).join('');
     if (!chips) return;
     wrap.innerHTML = chips;
-    /* Dec 1 2026: a page can place the chips itself with <div data-chips-here></div> (Chordsmith: above More Info) */
-    var spot = document.querySelector('[data-chips-here]');
-    if (spot) { wrap.style.margin = '18px auto'; spot.appendChild(wrap); return; }
     var meta = cta.querySelector('.meta');
     if (meta) cta.insertBefore(wrap, meta); else cta.appendChild(wrap);
   }

@@ -172,10 +172,29 @@
     '.smchip.two{border-radius:16px;padding:9px 16px;text-align:center;line-height:1.5;}',
     '.smchip .by{font-size:11.5px;color:#8a8a94;font-weight:600;}',
     '.smchips{gap:8px 10px;}',
-    '.smchip.two.pic{display:inline-flex;align-items:center;gap:12px;text-align:left;padding:8px 18px 8px 8px;border-color:#2f2f3a;background:#14141a;color:#f2f2f4;}',
-    '.smchip.two.pic img{flex:none;width:58px;height:42px;object-fit:cover;border-radius:9px;box-shadow:0 0 0 1px #2f2f3a;}',
-    '@media (max-width:389px){.smchip.two.pic{gap:9px;padding:7px 12px 7px 7px;font-size:11.5px;}.smchip.two.pic img{width:46px;height:34px;}.smchip.two.pic .by{font-size:10.5px;}}',
-    '@media (max-width:349px){.smchip.two.pic{gap:8px;padding:6px 10px 6px 6px;}.smchip.two.pic img{width:40px;height:30px;}.smchip.two.pic .by{font-size:9.6px;}}',
+    /* Dec 1 2026: basket ad at the bottom of a product page (strip on phones, glow banner from 700px) */
+    '.smad{margin:44px auto 10px;max-width:720px;text-align:left;--a1:#39e6d0;--a2:#60a5fa;}',
+    '.smad a.box{display:block;text-decoration:none;color:#f2f2f4;border:1px solid #222228;background:#141418;border-radius:16px;overflow:hidden;transition:transform .2s ease,border-color .2s ease;}',
+    '.smad a.box:hover{transform:translateY(-2px);border-color:var(--a1);}',
+    '.smad .w{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;}',
+    '.smad img{flex:none;width:112px;height:auto;aspect-ratio:7/5;border-radius:10px;display:block;}',
+    '.smad .ttl,.smad .btn{display:none;}',
+    '.smad .add{font-weight:800;font-size:14.5px;line-height:1.5;}',
+    '.smad .add .sv{color:#39e6d0;}',
+    '.smad .by{color:#8a8a94;font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.5;}',
+    '.smad .arrow{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0a0c;font-weight:900;font-size:18px;line-height:34px;text-align:center;}',
+    '@media (max-width:420px){.smad img{width:88px;}.smad .add{font-size:13.5px;}.smad .by{font-size:11.5px;}}',
+    '@media (max-width:349px){.smad .w{gap:10px;padding:8px 10px 8px 8px;}.smad img{width:70px;}.smad .add{font-size:12.5px;}.smad .by{font-size:10.5px;}.smad .arrow{width:28px;height:28px;line-height:28px;}}',
+    '@media (min-width:700px){',
+    ' .smad a.box{border:0;padding:1.5px;border-radius:18px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 44px rgba(57,230,208,.20);}',
+    ' .smad .w{background:#101014;border-radius:17px;overflow:hidden;gap:0;padding:0;}',
+    ' .smad img{width:50%;border-radius:0;}',
+    ' .smad .in{flex:1;padding:18px 22px 22px;text-align:center;}',
+    ' .smad .ttl{display:block;font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.3;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}',
+    ' .smad .add{font-size:15px;margin-top:10px;}',
+    ' .smad .btn{display:inline-block;margin-top:14px;padding:14px 34px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0a0c;font-weight:900;font-size:15px;}',
+    ' .smad .arrow{display:none;}',
+    '}',
     /* product-page "Also in" chips */
     '.smchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:640px;font-size:12px;color:#8a8a94;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;}',
     '.smchips .lbl{font-weight:700;margin-right:2px;}',
@@ -648,14 +667,23 @@
     }).join('');
     if (!chips) return;
     wrap.innerHTML = chips;
-    /* Dec 1 2026 trial (Chordsmith only): <div class="cta" data-chip-pic="img/..."> puts that picture in front of the words */
-    var pic = cta.getAttribute('data-chip-pic'), chip = wrap.querySelector('.smchip');
-    if (pic && chip) {
-      chip.className += ' pic';
-      chip.innerHTML = '<img src="' + pic + '" alt="" width="58" height="42"><span>' + chip.innerHTML + '</span>';
-    }
     var meta = cta.querySelector('.meta');
     if (meta) cta.insertBefore(wrap, meta); else cta.appendChild(wrap);
+    /* Dec 1 2026 (Alex): basket AD at the bottom of the page. Opt in with
+       <div data-basket-ad="<basket picture>" style="--a1:<colour>;--a2:<colour>"></div>.
+       Same basket and same numbers as the chip above. Phones = slim strip, computers = glow banner. */
+    var slot = document.querySelector('[data-basket-ad]');
+    if (slot) {
+      var abid = bids[0], amore = CATALOG[abid].cents - CATALOG[id].cents;
+      var aothers = BASKETS[abid].items.filter(function (i) { return i !== id; });
+      slot.className = 'smad';
+      slot.innerHTML = '<a class="box" href="' + BASKETS[abid].page + '"><div class="w">' +
+        '<img src="' + slot.getAttribute('data-basket-ad') + '" alt="' + CATALOG[abid].name + '" width="1400" height="1000" loading="lazy">' +
+        '<div class="in"><div class="ttl">' + CATALOG[abid].name.toUpperCase() + '</div>' +
+        '<div class="add">Add ' + describe(aothers, false) + ' for <span class="sv">+' + money(amore) + '</span></div>' +
+        '<div class="by">by getting the ' + CATALOG[abid].name + ' \u00b7 ' + money(CATALOG[abid].cents) + ' total</div>' +
+        '<span class="btn">Open the basket</span></div><span class="arrow">\u203a</span></div></a>';
+    }
   }
 
   function init() {

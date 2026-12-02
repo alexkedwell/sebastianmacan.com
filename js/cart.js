@@ -185,16 +185,28 @@
     '.smad .arrow{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0a0c;font-weight:900;font-size:18px;line-height:34px;text-align:center;}',
     '@media (max-width:420px){.smad .add{font-size:14px;}.smad .by{font-size:12px;}}',
     '@media (max-width:349px){.smad .w{gap:10px;padding:12px 12px 12px 14px;}.smad .add{font-size:13px;}.smad .by{font-size:10.4px;}.smad .arrow{width:30px;height:30px;line-height:30px;}}',
-    /* phones, FINAL pick Dec 1 2026 (look 7): no photo, title + two lines, round arrow */
+    /* phones = the desktop glow banner, scaled down (Alex Dec 1 2026: "same thing we have on desktop on mobile") */
     '@media (max-width:699px){',
-    ' .smad a.box{border-radius:18px;}',
-    ' .smad .w{gap:14px;padding:0 16px 0 0;}',
-    ' .smad .in{flex:1;min-width:0;padding:16px 0 18px 20px;}',
-    ' .smad .ttl{display:block;white-space:nowrap;font-size:clamp(16px,5.1vw,20px);font-weight:900;letter-spacing:-.02em;line-height:1.3;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}',
-    ' .smad .add{font-size:clamp(12px,3.8vw,15px);margin-top:10px;white-space:nowrap;}',
-    ' .smad .by{font-size:clamp(9px,2.8vw,11.5px);white-space:nowrap;}',
+    ' .smad a.box{border:0;padding:1.5px;border-radius:18px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 34px color-mix(in srgb,var(--a1) 20%,transparent);}',
+    ' .smad .w{background:#101014;border-radius:17px;overflow:hidden;gap:0;padding:0;align-items:stretch;}',
+    ' .smad img{display:block;flex:none;width:46%;height:auto;min-height:100%;object-fit:contain;background:#0c0a16;border-radius:0;}',
+    ' .smad .in{flex:1;min-width:0;padding:14px 10px 16px;text-align:center;align-self:center;}',
+    ' .smad .ttl{display:block;font-size:clamp(13px,3.7vw,24px);font-weight:900;letter-spacing:-.02em;line-height:1.25;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}',
+    ' .smad .add{font-size:clamp(11.5px,3.2vw,15px);margin-top:7px;line-height:1.35;}',
+    ' .smad .by{font-size:clamp(9.5px,2.7vw,12.5px);margin-top:3px;line-height:1.4;}',
+    ' .smad .btn{display:inline-block;margin-top:10px;padding:clamp(8px,2.3vw,14px) clamp(14px,4.4vw,34px);border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0a0c;font-weight:900;font-size:clamp(11.5px,3.2vw,15px);white-space:nowrap;}',
+    ' .smad .arrow{display:none;}',
     '}',
-    '@media (max-width:349px){.smad .w{gap:8px;padding:0 10px 0 0;}.smad .in{padding:16px 0 18px 14px;}.smad .arrow{width:28px;height:28px;line-height:28px;}}',
+    /* phones, no photo and no button: title + two lines, whole card is the link. Opt in: data-basket-ad-phone="plain" */
+    '@media (max-width:699px){',
+    ' .smad.plain a.box{border:1px solid #222228;padding:0;background:#141418;box-shadow:none;border-radius:18px;}',
+    ' .smad.plain .w{display:block;background:none;border-radius:0;}',
+    ' .smad.plain img,.smad.plain .btn{display:none;}',
+    ' .smad.plain .in{padding:18px 20px 22px;text-align:left;}',
+    ' .smad.plain .ttl{font-size:clamp(19px,6.2vw,24px);white-space:nowrap;}',
+    ' .smad.plain .add{font-size:15px;margin-top:10px;}',
+    ' .smad.plain .by{font-size:clamp(10px,3.1vw,12.5px);white-space:nowrap;}',
+    '}',
     /* phone look 2 (card): picture on top, title, lines, button. Opt in: data-basket-ad-phone="card" */
     '@media (max-width:699px){',
     ' .smad.card a.box{border-radius:18px;}',
@@ -702,7 +714,7 @@
     if (slot) {
       var abid = bids[0], amore = CATALOG[abid].cents - CATALOG[id].cents;
       var aothers = BASKETS[abid].items.filter(function (i) { return i !== id; });
-      slot.className = 'smad' + (slot.getAttribute('data-basket-ad-phone') === 'card' ? ' card' : '');
+      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '');
       slot.innerHTML = '<a class="box" href="' + BASKETS[abid].page + '"><div class="w">' +
         '<img src="' + slot.getAttribute('data-basket-ad') + '" alt="' + CATALOG[abid].name + '" width="1400" height="1000" loading="lazy">' +
         '<div class="in"><div class="ttl">' + CATALOG[abid].name.toUpperCase() + '</div>' +

@@ -201,6 +201,17 @@
   </section>
 
       
+  <div class="studio" id="st_ba">
+    <div class="label">Before and after &middot; Honey Off, Honey On</div>
+    <div class="frame">
+      <video id="st_baVid" playsinline preload="metadata" poster="img/ui/honey_before_after.jpg?v=v1201k" controlslist="nodownload"><source src="https://video.sebastianmacan.com/img/video/honey_before_after.mp4?v=v1201k" type="video/mp4"></video>
+      <div class="play" aria-label="Play"><span></span></div>
+      <div class="sound">&#9654; WITH SOUND</div>
+    </div>
+    <p class="cap"><b>The guitar first. Then Honey.</b> WOBBLE all the way up. Real plugin, real audio: nothing is cut.</p>
+  </div>
+
+  <div class="vpair">
   <div class="studio" id="st_studio">
     <div class="label">In the studio &middot; Honey Off, Honey On</div>
     <div class="frame">
@@ -210,8 +221,6 @@
     </div>
     <p class="cap"><b>Gray is before. Color is Honey.</b> Same loop, Honey switched in at sixteen seconds. Real session, real audio: nothing is cut.</p>
   </div>
-
-  <div class="vpair">
   <div class="studio" id="st_guitar">
     <div class="label">Presets &middot; Guitar</div>
     <div class="frame">
@@ -220,15 +229,6 @@
       <div class="sound">&#9654; WITH SOUND</div>
     </div>
     <p class="cap"><b>Honey off first. Then five presets.</b></p>
-  </div>
-  <div class="studio" id="st_all">
-    <div class="label">Presets &middot; Fifteen</div>
-    <div class="frame">
-      <video id="st_allVid" playsinline preload="metadata" poster="img/ui/honey_presets_fifteen.jpg?v=v1201f" controlslist="nodownload"><source src="https://video.sebastianmacan.com/img/video/honey_presets_fifteen.mp4?v=v1201f" type="video/mp4"></video>
-      <div class="play" aria-label="Play"><span></span></div>
-      <div class="sound">&#9654; WITH SOUND</div>
-    </div>
-    <p class="cap"><b>Honey off first. Then fifteen presets.</b></p>
   </div>
   </div>
 
@@ -282,6 +282,21 @@
 
     </div>
   </details>
+
+  <div class="studio" id="st_chain">
+    <div class="label">Honey + Fireplace + Smear &middot; One guitar loop</div>
+    <div class="frame">
+      <video id="st_chainVid" playsinline preload="metadata" poster="img/ui/honey_fireplace_smear_chain.jpg?v=v1201k" controlslist="nodownload"><source src="https://video.sebastianmacan.com/img/video/honey_fireplace_smear_chain.mp4?v=v1201k" type="video/mp4"></video>
+      <div class="play" aria-label="Play"><span></span></div>
+      <div class="sound">&#9654; WITH SOUND</div>
+    </div>
+    <p class="cap"><b>Three plugins, switched on one at a time.</b> Honey first for the old tape. Then <a href="fireplace.html" style="color:var(--g1);font-weight:700;">Fireplace</a> ($15) for the wind. Then <a href="smear.html" style="color:var(--g1);font-weight:700;">Smear</a> for the cloud, and Smear is free. The bass at the end is Ableton's.</p>
+  </div>
+  <script>
+    (function(){var w=document.getElementById('st_chain'),v=w.querySelector('video'),p=w.querySelector('.play');
+    p.addEventListener('click',function(){document.querySelectorAll('.studio video').forEach(function(o){if(o!==v)o.pause();});v.setAttribute('controls','');v.play();});
+    v.addEventListener('play',function(){w.classList.add('playing');});v.addEventListener('pause',function(){if(!v.ended)w.classList.remove('playing');});v.addEventListener('ended',function(){w.classList.remove('playing');});})();
+  </script>
 
   <div class="cta">
     <span class="dl buy" role="button" tabindex="0" data-cart-buy="honey">Buy Honey &middot; $15</span>

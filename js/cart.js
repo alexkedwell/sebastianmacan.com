@@ -229,6 +229,11 @@
     ' .smad .btn{display:inline-block;margin-top:14px;padding:14px 34px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0a0c;font-weight:900;font-size:15px;}',
     ' .smad .arrow{display:none;}',
     '}',
+    /* Dec 2 2026: lean look (opt in: data-basket-ad-look="lean"): no title; phones also lose the button, the whole card is the link */
+    '.smad.lean .ttl{display:none;}',
+    '.smad.lean .add{margin-top:0;}',
+    '.smad.lean .btn{display:none;}',
+    '@media (min-width:700px){.smad.lean.deskbtn .btn{display:inline-block;}}',
     /* product-page "Also in" chips */
     '.smchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:640px;font-size:12px;color:#8a8a94;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;}',
     '.smchips .lbl{font-weight:700;margin-right:2px;}',
@@ -713,7 +718,7 @@
     if (slot) {
       var abid = bids[0], amore = CATALOG[abid].cents - CATALOG[id].cents;
       var aothers = BASKETS[abid].items.filter(function (i) { return i !== id; });
-      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '');
+      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
       slot.innerHTML = '<a class="box" href="' + BASKETS[abid].page + '"><div class="w">' +
         '<img src="' + slot.getAttribute('data-basket-ad') + '" alt="' + CATALOG[abid].name + '" width="1400" height="1000" loading="lazy">' +
         '<div class="in"><div class="ttl">' + CATALOG[abid].name.toUpperCase() + '</div>' +

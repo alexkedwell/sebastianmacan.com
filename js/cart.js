@@ -234,6 +234,17 @@
     '.smad.lean .add{margin-top:0;}',
     '.smad.lean .btn{display:none;}',
     '@media (min-width:700px){.smad.lean.deskbtn .btn{display:inline-block;}}',
+    /* Dec 2 2026: no-box look (opt in: data-basket-ad-look="lean nobox"): no card, no glow rim, see-through picture left, two lines right. "lean nobox wash" = picture big on top, text under, soft colour wash behind */
+    '.smad.nobox a.box{background:none;padding:0;box-shadow:none;border:0;border-radius:0;overflow:visible;}',
+    '.smad.nobox .w{background:none;overflow:visible;border-radius:0;align-items:center;display:flex;padding:0;gap:0;}',
+    '.smad.nobox img{display:block;background:none;object-fit:contain;min-height:0;aspect-ratio:7/5;height:auto;width:48%;flex:none;border-radius:0;}',
+    '.smad.nobox .in{padding:0 4px 0 10px;text-align:center;flex:1;min-width:0;align-self:center;}',
+    '.smad.nobox.wash a.box{background:radial-gradient(58% 62% at 34% 34%,rgba(57,230,208,.20),transparent 72%),radial-gradient(60% 64% at 68% 50%,rgba(96,165,250,.26),transparent 72%);padding:10px 0 26px;}',
+    '.smad.nobox.wash .w{display:block;}',
+    '.smad.nobox.wash img{width:86%;max-width:460px;margin:0 auto;}',
+    '.smad.nobox.wash .in{padding:4px 8px 0;}',
+    '.smad.nobox.wash .add{font-size:17px;}',
+    '.smad.nobox.wash .by{font-size:13px;margin-top:4px;}',
     /* product-page "Also in" chips */
     '.smchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:640px;font-size:12px;color:#8a8a94;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;}',
     '.smchips .lbl{font-weight:700;margin-right:2px;}',
@@ -718,7 +729,7 @@
     if (slot) {
       var abid = bids[0], amore = CATALOG[abid].cents - CATALOG[id].cents;
       var aothers = BASKETS[abid].items.filter(function (i) { return i !== id; });
-      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
+      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?( nobox( wash)?)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
       slot.innerHTML = '<a class="box" href="' + BASKETS[abid].page + '"><div class="w">' +
         '<img src="' + slot.getAttribute('data-basket-ad') + '" alt="' + CATALOG[abid].name + '" width="1400" height="1000" loading="lazy">' +
         '<div class="in"><div class="ttl">' + CATALOG[abid].name.toUpperCase() + '</div>' +

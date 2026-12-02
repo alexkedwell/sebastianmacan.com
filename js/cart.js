@@ -201,10 +201,9 @@
     '@media (max-width:699px){',
     ' .smad.plain a.box{border:1px solid #222228;padding:0;background:#141418;box-shadow:none;border-radius:18px;}',
     ' .smad.plain .w{display:block;background:none;border-radius:0;}',
-    ' .smad.plain img,.smad.plain .btn{display:none;}',
-    ' .smad.plain .in{padding:18px 20px 22px;text-align:left;}',
-    ' .smad.plain .ttl{font-size:clamp(19px,6.2vw,24px);white-space:nowrap;}',
-    ' .smad.plain .add{font-size:15px;margin-top:10px;}',
+    ' .smad.plain img,.smad.plain .btn,.smad.plain .ttl{display:none;}',
+    ' .smad.plain .in{padding:18px 20px 20px;text-align:left;}',
+    ' .smad.plain .add{font-size:15px;margin-top:0;}',
     ' .smad.plain .by{font-size:clamp(10px,3.1vw,12.5px);white-space:nowrap;}',
     '}',
     /* phone look 2 (card): picture on top, title, lines, button. Opt in: data-basket-ad-phone="card" */

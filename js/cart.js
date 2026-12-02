@@ -185,6 +185,16 @@
     '.smad .arrow{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0a0c;font-weight:900;font-size:18px;line-height:34px;text-align:center;}',
     '@media (max-width:420px){.smad .add{font-size:14px;}.smad .by{font-size:12px;}}',
     '@media (max-width:349px){.smad .w{gap:10px;padding:12px 12px 12px 14px;}.smad .add{font-size:13px;}.smad .by{font-size:10.4px;}.smad .arrow{width:30px;height:30px;line-height:30px;}}',
+    /* phones, FINAL pick Dec 1 2026 (look 7): no photo, title + two lines, round arrow */
+    '@media (max-width:699px){',
+    ' .smad a.box{border-radius:18px;}',
+    ' .smad .w{gap:14px;padding:0 16px 0 0;}',
+    ' .smad .in{flex:1;min-width:0;padding:16px 0 18px 20px;}',
+    ' .smad .ttl{display:block;white-space:nowrap;font-size:clamp(16px,5.1vw,20px);font-weight:900;letter-spacing:-.02em;line-height:1.3;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}',
+    ' .smad .add{font-size:clamp(12px,3.8vw,15px);margin-top:10px;white-space:nowrap;}',
+    ' .smad .by{font-size:clamp(9px,2.8vw,11.5px);white-space:nowrap;}',
+    '}',
+    '@media (max-width:349px){.smad .w{gap:8px;padding:0 10px 0 0;}.smad .in{padding:16px 0 18px 14px;}.smad .arrow{width:28px;height:28px;line-height:28px;}}',
     /* phone look 2 (card): picture on top, title, lines, button. Opt in: data-basket-ad-phone="card" */
     '@media (max-width:699px){',
     ' .smad.card a.box{border-radius:18px;}',

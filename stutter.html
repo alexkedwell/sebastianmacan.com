@@ -315,7 +315,7 @@
   </div>
 
   <footer>
-    <div>&copy; 2026 Aluetion, LLC. All rights reserved.</div>
+    <div>&copy; <span data-yr>2026</span> Aluetion, LLC. All rights reserved.</div>
     <div><a href="pricing.html">Pricing</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="refunds.html">Refunds</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="https://dl.sebastianmacan.com/library">Library</a></div>
   </footer>
 </div>
@@ -329,5 +329,6 @@
     v.addEventListener('play',function(){w.classList.add('playing');});v.addEventListener('pause',function(){if(!v.ended)w.classList.remove('playing');});v.addEventListener('ended',function(){w.classList.remove('playing');});});
   </script>
 <script src="js/loops.js?v=4" defer></script>
+<script>document.querySelectorAll('[data-yr]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

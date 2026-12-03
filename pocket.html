@@ -212,7 +212,7 @@
   </div>
 
 <h2>What Pocket does</h2>
-  <p>Snare too loud? Clap sitting on top of the beat? Pocket moves it back into the room. DEPTH walks it back: softer top, a few ms late, more room, a touch quieter, dead center the whole way. CRACK decides how hard it lands. Put it on snares, claps, shakers, a whole percussion bus. Everything stops fighting and starts sitting together.</p>
+  <p>Snare too loud? Clap sitting on top of the beat? Pocket moves it back into the room. DEPTH walks it back: softer top, a few milliseconds late, more room, a touch quieter, dead center the whole way. CRACK decides how hard it lands. Put it on snares, claps, shakers, a whole percussion bus. Everything stops fighting and starts sitting together.</p>
 
   <details class="more" id="more">
     <summary><span>More Info<small>How to use it, the controls, common questions</small></span><i></i></summary>
@@ -262,7 +262,7 @@
   <div data-basket-ad="img/bundles/studio_bundle.png?v=9" data-basket-ad-look="lean" style="--a1:#f5a623;--a2:#60a5fa"></div>
 
   <footer>
-    <div>&copy; 2026 Aluetion, LLC. All rights reserved.</div>
+    <div>&copy; <span data-yr>2026</span> Aluetion, LLC. All rights reserved.</div>
     <div><a href="pricing.html">Pricing</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="refunds.html">Refunds</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="https://dl.sebastianmacan.com/library">Library</a></div>
   </footer>
 </div>
@@ -275,5 +275,6 @@
     v.addEventListener('play',function(){w.classList.add('playing');});v.addEventListener('pause',function(){if(!v.ended)w.classList.remove('playing');});v.addEventListener('ended',function(){w.classList.remove('playing');});});
   </script>
 <script src="js/loops.js?v=4" defer></script>
+<script>document.querySelectorAll('[data-yr]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

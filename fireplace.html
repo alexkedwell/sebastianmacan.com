@@ -177,7 +177,7 @@
      "name": "Are the recordings real?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The fire, the rain, the wind, both SP crackle rooms and the Vinyl Attic tape machine are real recordings, shipped inside the plugin exactly as recorded. No synthesized crackle layered on top. That is why the download is bigger than our other effects (about 70 MB). Worth it."
+      "text": "Yes. The fire, the rain, the wind, both SP crackle rooms and the Vinyl Attic tape machine are real recordings, built into the plugin exactly as recorded. No synthesized crackle layered on top. That is why the download is bigger than our other effects (about 70 MB). Worth it."
      }
     },
     {
@@ -303,7 +303,7 @@
   <div class="bot"><b>VINYL ATTIC.</b> A studio tape machine, recorded running with nothing on the reel, then filtered down to pure crackle: sharp dust ticks and soft round pops, each one landing somewhere new across your headphones. No hiss, no rumble.</div>
   <div class="bot"><b>WIND.</b> New in 1.7. A real gust recorded in the open, stretched into hours of weather. The window opens on Pine Hollow: dark conifers, ferns and a creek running toward you, and the whole forest bends with every gust. DUCK calms it down while your track plays.</div>
   <div class="bot"><b>TAPE ROOM.</b> The machine room: tape hiss with a slow wow drift, faint mains hum, blinking meters. For beats that sound like they were left running overnight.</div>
-  <div class="bot"><b>YOUR TEXTURE.</b> The empty room. Drag a wav, aiff, flac, mp3 or ogg from Finder or hit LOAD TEXTURE. Fireplace turns it into a room of its own, ducks it under your music, and keeps your file loaded while you flip through the other rooms. Save it as a preset and the path travels with it.</div>
+  <div class="bot"><b>YOUR TEXTURE.</b> The empty room. Drag a wav, aiff, flac, mp3 or ogg from Finder or hit LOAD TEXTURE. Fireplace turns it into a room of its own, tucks it under your music, and keeps your file loaded while you flip through the other rooms. Save it as a preset and the path travels with it.</div>
   <h2>Presets</h2>
   <p>The room dropdown is the whole browser. Open it: the eight rooms up top, YOUR PRESETS underneath, then SAVE PRESET and DELETE PRESET. Dial in a room, save it under your own name, and it is there in every session on this machine. Pick a room while a preset is loaded and you jump straight back to the factory sound. Unlimited saves.</p>
 
@@ -321,7 +321,7 @@
 
   <h2>Common questions</h2>
   <div class="knob"><b>How much is Fireplace?</b> $15, one-time. Instant download after checkout. Full version, all eight rooms, no locked knobs, no subscription.</div>
-  <div class="knob"><b>Are the recordings real?</b> Yes. The fire, the rain, the wind, both SP crackle rooms and the Vinyl Attic tape machine are real recordings, shipped inside the plugin exactly as recorded. No synthesized crackle layered on top. That is why the download is bigger than our other effects (about 70 MB). Worth it.</div>
+  <div class="knob"><b>Are the recordings real?</b> Yes. The fire, the rain, the wind, both SP crackle rooms and the Vinyl Attic tape machine are real recordings, built into the plugin exactly as recorded. No synthesized crackle layered on top. That is why the download is bigger than our other effects (about 70 MB). Worth it.</div>
   <div class="knob"><b>What can I drop into Your Texture?</b> Any wav, aiff, flac, mp3 or ogg, any length. Drag from Finder or use LOAD TEXTURE (DAW browser drags hand over clips, not files, so use Finder).</div>
   <div class="knob"><b>What DAWs does Fireplace work in?</b> Any DAW that loads VST3 or AU plugins: Ableton Live, Logic Pro, FL Studio, GarageBand, Reaper, Studio One and more.</div>
   <div class="knob"><b>Is there a Windows version of Fireplace?</b> Yes. Fireplace works on macOS (VST3 + AU) and Windows (VST3), code-signed on both. One purchase covers both platforms.</div>
@@ -339,7 +339,7 @@
   <div data-basket-ad="img/bundles/lofi_bundle.png?v=6" data-basket-ad-look="lean" style="--a1:#f5a623;--a2:#2bb59a"></div>
 
   <footer>
-    <div>&copy; 2026 Aluetion, LLC. All rights reserved.</div>
+    <div>&copy; <span data-yr>2026</span> Aluetion, LLC. All rights reserved.</div>
     <div><a href="pricing.html">Pricing</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="refunds.html">Refunds</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="https://dl.sebastianmacan.com/library">Library</a></div>
   </footer>
 </div>
@@ -347,5 +347,6 @@
 <script src="js/email-gate.js?v=lib5" defer></script>
 <script src="js/loops.js?v=4" defer></script>
 <script src="js/hearthfire.js?v=2"></script>
+<script>document.querySelectorAll('[data-yr]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

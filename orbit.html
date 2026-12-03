@@ -239,7 +239,7 @@
   </div>
 
   <footer>
-    <div>&copy; 2026 Aluetion, LLC. All rights reserved.</div>
+    <div>&copy; <span data-yr>2026</span> Aluetion, LLC. All rights reserved.</div>
     <div><a href="pricing.html">Pricing</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="refunds.html">Refunds</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="https://dl.sebastianmacan.com/library">Library</a></div>
   </footer>
 </div>
@@ -248,5 +248,6 @@
 <script src="js/email-gate.js?v=lib5" defer></script>
 
 <script src="js/loops.js?v=4" defer></script>
+<script>document.querySelectorAll('[data-yr]').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

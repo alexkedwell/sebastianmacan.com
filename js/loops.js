@@ -1,4 +1,4 @@
-// Silent UI loops (video[autoplay][muted]) on every page.  v5, Dec 3 2026.
+// Silent UI loops (video[autoplay][muted]) on every page.  v4, Nov 29 2026.
 // 1. A loop only downloads when it is close to the screen, and is dropped again once it is far away.
 //    Before v3, every loop on the page (39 on the home page) was downloaded and held in memory at once.
 // 2. Only the loops that are on screen play. Phones cap how many videos can play at once.
@@ -9,10 +9,6 @@
 //    - automatic: the page is drawing fewer than 18 pictures a second for 5 seconds in a row while a loop plays
 //    - by hand:   add ?lite=1 to any page address (stills), ?lite=0 (loops always, never automatic)
 //    The choice lasts for the browser tab's visit only (sessionStorage 'sm_lite'), never longer.
-// 5. STUCK LOOPS (v5, Alex's iPhone, Dec 3 2026): coming back from a product page left the loops black.
-//    A loop on screen that is not moving gets loaded again from scratch (twice at most); if it still will not
-//    move it is dropped back to its still picture. A page that comes back from the phone's page cache reloads
-//    every loop on screen straight away.
 // Videos with a play button (no autoplay attribute) are never touched.
 (function(){
   var KEY = 'sm_lite';
@@ -76,35 +72,6 @@
       }, { rootMargin: '100px 0px' });
       vids.forEach(function(v){ near.observe(v); io.observe(v); });
     }
-    // ---- stuck-loop watch (v5) ----
-    function shown(v){ return hasIO ? v._onscreen : true; }
-    function kick(v){
-      v._kicks = (v._kicks || 0) + 1; v._since = 0;
-      if (v._keep || !v.querySelector('source[src],source[data-loop-src]')) { try { v.load(); } catch (_) {} start(v); return; }
-      unload(v);
-      if (v._off) { restore(v); start(v); }
-    }
-    function check(){
-      if (document.hidden || lite) return;
-      var now = Date.now();
-      vids.forEach(function(v){
-        if (!shown(v) || v._gaveup) { v._since = 0; return; }
-        if (v._off) { restore(v); start(v); v._since = 0; return; }
-        var t = v.currentTime, moving = v._lastT !== undefined && t !== v._lastT && !v.paused;
-        v._lastT = t;
-        if (moving) { v._since = 0; v._kicks = 0; return; }
-        if (!v._since) { v._since = now; start(v); return; }
-        var waited = now - v._since, loading = v.networkState === 2 && v.readyState < 3 && !v.error;
-        if (waited < (loading ? 9000 : 2500)) { start(v); return; }
-        if ((v._kicks || 0) < 2) kick(v);
-        else { v._gaveup = true; unload(v); }           // still picture instead of a black box
-      });
-    }
-    setInterval(check, 1000);
-    window.addEventListener('pageshow', function(e){
-      vids.forEach(function(v){ v._gaveup = false; v._kicks = 0; v._since = 0; v._lastT = undefined; });
-      if (e.persisted && !lite) vids.forEach(function(v){ if (shown(v)) { kick(v); v._kicks = 0; } });
-    });
     var tick = 0;
     function soon(){ if (tick) return; tick = setTimeout(function(){ tick = 0; resume(); }, 150); }
     document.addEventListener('visibilitychange', resume);

@@ -10,6 +10,11 @@
 //    - by hand:   add ?lite=1 to any page address (stills), ?lite=0 (loops always, never automatic)
 //    The choice lasts for the browser tab's visit only (sessionStorage 'sm_lite'), never longer.
 // Videos with a play button (no autoplay attribute) are never touched.
+// TRIAL (Dec 3 2026, Alex's iPhone: loops black after coming back from a product page). OFF for everyone unless the
+//    page is opened with ?loopfix=1 (lasts for that browser tab; ?loopfix=0 turns it off again):
+//    when you leave a page, every video on it lets go of its download and decoder, so the page the phone keeps
+//    in memory for the back button holds nothing; it takes them back if you return to it. A small readout at the
+//    bottom of the screen says what each loop on screen is doing.
 (function(){
   var KEY = 'sm_lite';
   function store(v){ try { if (v === null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, v); } catch (_) {} }
@@ -17,6 +22,8 @@
   var q = /[?&]lite=(1|0|auto)\b/.exec(location.search), forceWatch = false;
   if (q) { if (q[1] === 'auto') { store(null); forceWatch = true; } else store(q[1] === '1' ? 'on' : 'never'); }
   var lite = stored() === 'on' || stored() === 'auto-on';
+  var FIXKEY = 'sm_loopfix', fq = /[?&]loopfix=(1|0)\b/.exec(location.search), fix = false;
+  try { if (fq) { if (fq[1] === '1') sessionStorage.setItem(FIXKEY, '1'); else sessionStorage.removeItem(FIXKEY); } fix = sessionStorage.getItem(FIXKEY) === '1'; } catch (_) {}
   window.smLoops = { lite: lite, why: lite ? stored() : '', fps: null };
 
   function init(){
@@ -71,6 +78,40 @@
         });
       }, { rootMargin: '100px 0px' });
       vids.forEach(function(v){ near.observe(v); io.observe(v); });
+    }
+    if (fix) trial();
+    function trial(){
+      var all = function(){ return Array.prototype.slice.call(document.querySelectorAll('video')); };
+      window.addEventListener('pagehide', function(){
+        all().forEach(function(v){
+          try { v.pause(); } catch (_) {}
+          if (vids.indexOf(v) >= 0 && !v._keep) { unload(v); if (v._off) return; }
+          if (v._rel) return;
+          var kept = [];
+          if (v.getAttribute('src')) { kept.push([v, v.getAttribute('src')]); v.removeAttribute('src'); }
+          Array.prototype.forEach.call(v.querySelectorAll('source[src]'), function(q){ kept.push([q, q.getAttribute('src')]); q.removeAttribute('src'); });
+          if (kept.length) { v._rel = kept; try { v.load(); } catch (_) {} }
+        });
+      });
+      window.addEventListener('pageshow', function(e){
+        if (!e.persisted) return;
+        all().forEach(function(v){
+          if (v._rel) { v._rel.forEach(function(k){ k[0].setAttribute('src', k[1]); }); v._rel = null; try { v.load(); } catch (_) {} }
+          if (vids.indexOf(v) >= 0 && v._off && (!hasIO || v._near)) restore(v);
+        });
+        resume();
+      });
+      var bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483600;background:rgba(0,0,0,.85);color:#7CF2C4;font:11px/1.35 ui-monospace,Menlo,monospace;padding:4px 8px;pointer-events:none;white-space:pre-wrap;';
+      document.body.appendChild(bar);
+      setInterval(function(){
+        var on = vids.filter(function(v){ var r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight && r.width > 0; });
+        var loaded = vids.filter(function(v){ return !v._off; }).length;
+        bar.textContent = 'loopfix ON  loops ' + vids.length + '  loaded ' + loaded + '  on screen ' + on.length + '\n' + on.map(function(v){
+          var moving = v._dbgT !== undefined && v.currentTime !== v._dbgT; v._dbgT = v.currentTime;
+          return (moving ? 'PLAYS' : 'STILL') + ' ready' + v.readyState + ' net' + v.networkState + (v.error ? ' ERR' + v.error.code : '') + (v.paused ? ' paused' : '') + (v._off ? ' dropped' : '');
+        }).join('\n');
+      }, 1000);
     }
     var tick = 0;
     function soon(){ if (tick) return; tick = setTimeout(function(){ tick = 0; resume(); }, 150); }

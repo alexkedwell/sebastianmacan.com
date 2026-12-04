@@ -1,4 +1,4 @@
-// Silent UI loops (video[autoplay][muted]) on every page.  v9, Dec 3 2026.
+// Silent UI loops (video[autoplay][muted]) on every page.  v10, Dec 3 2026.
 // 1. A loop only downloads when it is close to the screen, and is dropped again once it is far away.
 //    Before v3, every loop on the page (39 on the home page) was downloaded and held in memory at once.
 // 2. Only the loops that are on screen play. Phones cap how many videos can play at once.
@@ -14,9 +14,9 @@
 //    he tested this on his phone and it fixed it). When you leave a page, every video on it lets go of its download
 //    and decoder, so the page the phone keeps in memory for the back button holds nothing; it takes them back if
 //    you return to it. ON for everyone. ?loopfix=0 turns it off for that browser tab (?loopfix=1 back on).
-//    TRIAL ?loopfix=2 (Dec 3, his phone still went black after 2 or 3 plugins): "Back to the store" steps BACK to the
+//    v10 (Dec 3, his phone still went black after 2 or 3 plugins until this): "Back to the store" steps BACK to the
 //    home page you came from (js/back.js) instead of opening a fresh copy of it, so pages stop piling up in the
-//    phone's memory; the readout is on while the trial is on. Off for everyone else.
+//    phone's memory. Alex tested it on his phone: "worked perfectly". ON for everyone; ?loopfix=0 turns that off too.
 //    ?loopdebug=1 shows a small readout at the bottom of the screen: what each loop on screen is doing (?loopdebug=0 off).
 (function(){
   var KEY = 'sm_lite';
@@ -29,7 +29,7 @@
   try {
     if (fq) sessionStorage.setItem(FIXKEY, fq[1]);
     if (dq) { if (dq[1] === '1') sessionStorage.setItem(DBGKEY, '1'); else sessionStorage.removeItem(DBGKEY); }
-    fix = sessionStorage.getItem(FIXKEY) !== '0'; debug = sessionStorage.getItem(DBGKEY) === '1' || sessionStorage.getItem(FIXKEY) === '2';
+    fix = sessionStorage.getItem(FIXKEY) !== '0'; debug = sessionStorage.getItem(DBGKEY) === '1';
   } catch (_) {}
   window.smLoops = { lite: lite, why: lite ? stored() : '', fps: null };
 

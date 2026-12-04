@@ -52,9 +52,16 @@
     if (href !== '/' && href.indexOf('/#') !== 0) return;
     var fromHome = false;
     try { var r = new URL(document.referrer); fromHome = r.origin === location.origin && isHome(r.pathname); } catch (_) {}
-    /* TRIAL (?loopfix=2, see js/loops.js): came straight from the home page = step back to that same page,
-       so the phone is not asked to hold a fresh copy of the home page on every trip */
-    if (get('sm_loopfix') === '2' && fromHome && history.length > 1) { e.preventDefault(); history.back(); return; }
+    /* Came straight from the home page = step back to that same page, so the phone is not asked to hold a fresh
+       copy of the home page on every trip (Dec 3 2026: Alex's iPhone went black after 2 or 3 plugins without this).
+       ?loopfix=0 on any page turns it off for that browser tab. If stepping back does nothing, open the link. */
+    if (get('sm_loopfix') !== '0' && fromHome && history.length > 1) {
+      e.preventDefault();
+      var left = false, t = setTimeout(function () { if (!left && !document.hidden) { if (+get(YKEY) > 0) set(FLAG, String(Date.now())); location.href = '/'; } }, 1200);
+      window.addEventListener('pagehide', function () { left = true; clearTimeout(t); }, { once: true });
+      history.back();
+      return;
+    }
     if (!(+get(YKEY) > 0)) return;
     if (href !== '/' && !fromHome) return;
     set(FLAG, String(Date.now()));

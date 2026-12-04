@@ -47,10 +47,11 @@
   /* Back to where you came from (Dec 4 2026, Alex): Biome -> Instruments Basket used to offer only
      "Back to the baskets". A basket page opened from a product page now says "Back to Biome" /
      "Back to Chordsmith" and steps back to that page. Opened any other way = "Back to the baskets" as before.
-     TRIAL: only in a browser tab that opened a page with ?backfrom=1 (?backfrom=0 turns it off again). */
+     ON for everyone (Alex tested the ?backfrom=1 trial on his phone: "It worked. Ship").
+     ?backfrom=0 on any page turns it off for that browser tab, ?backfrom=1 turns it back on. */
   var TKEY = 'sm_backfrom', FROM = 'sm_from', tq = /[?&]backfrom=(0|1)\b/.exec(location.search);
-  if (tq) { if (tq[1] === '1') set(TKEY, '1'); else del(TKEY); }
-  if (get(TKEY) === '1') {
+  if (tq) { if (tq[1] === '0') set(TKEY, '0'); else del(TKEY); }
+  if (get(TKEY) !== '0') {
     var norm = function (p) { return p.replace(/\.html$/, '').replace(/\/+$/, '') || '/'; };
     var isBasket = function (p) { return /^\/basket-[a-z]+$/.test(norm(p)); };
     if (!isBasket(location.pathname)) {

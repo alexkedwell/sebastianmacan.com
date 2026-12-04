@@ -1,4 +1,4 @@
-// Silent UI loops (video[autoplay][muted]) on every page.  v11, Dec 3 2026.
+// Silent UI loops (video[autoplay][muted]) on every page.  v10, Dec 3 2026.
 // 1. A loop only downloads when it is close to the screen, and is dropped again once it is far away.
 //    Before v3, every loop on the page (39 on the home page) was downloaded and held in memory at once.
 // 2. Only the loops that are on screen play. Phones cap how many videos can play at once.
@@ -17,10 +17,6 @@
 //    v10 (Dec 3, his phone still went black after 2 or 3 plugins until this): "Back to the store" steps BACK to the
 //    home page you came from (js/back.js) instead of opening a fresh copy of it, so pages stop piling up in the
 //    phone's memory. Alex tested it on his phone: "worked perfectly". ON for everyone; ?loopfix=0 turns that off too.
-// 6. FLIGHT RECORDER (v11): the last 40 things that happened in this browser are written down on the phone itself
-//    (localStorage 'sm_looplog'): each page opened (how, and how many pages the tab holds) and every time a loop
-//    on screen sat black or frozen for 4 seconds (what state it was in, and whether the phone could still fetch
-//    from the site and from the video host). Nothing is sent anywhere. /check.html shows it.
 //    ?loopdebug=1 shows a small readout at the bottom of the screen: what each loop on screen is doing (?loopdebug=0 off).
 (function(){
   var KEY = 'sm_lite';
@@ -92,52 +88,6 @@
     }
     if (fix) letGo();
     if (debug) readout();
-    try { recorder(); } catch (_) {}
-    function recorder(){
-      var KEYL = 'sm_looplog';
-      function log(o){
-        try {
-          var a = JSON.parse(localStorage.getItem(KEYL) || '[]'); o.t = new Date().toISOString(); o.p = location.pathname;
-          a.push(o); while (a.length > 40) a.shift(); localStorage.setItem(KEYL, JSON.stringify(a));
-        } catch (_) {}
-      }
-      function navType(){ try { return performance.getEntriesByType('navigation')[0].type; } catch (_) { return '?'; } }
-      window.addEventListener('pageshow', function(e){
-        var idx = null; try { idx = history.state && history.state.smIdx; } catch (_) {}
-        log({ e: 'page', how: e.persisted ? 'from memory' : navType(), hist: history.length, idx: idx, loops: vids.length, lite: lite ? 1 : 0 });
-        vids.forEach(function(v){ v._stillFor = 0; v._logged = false; });
-      });
-      ['stalled', 'suspend', 'waiting', 'error', 'abort', 'emptied', 'playing', 'canplay'].forEach(function(ev){
-        vids.forEach(function(v){ v.addEventListener(ev, function(){ v._lastEv = ev; }); });
-      });
-      function state(v){ return 'ready' + v.readyState + ' net' + v.networkState + (v.error ? ' ERR' + v.error.code : '') + (v.paused ? ' paused' : '') + (v._off ? ' dropped' : '') + (v._lastEv ? ' last:' + v._lastEv : ''); }
-      function probe(done){
-        var out = { site: '...', video: '...' }, left = 2, fin = false;
-        function one(){ if (--left <= 0 && !fin) { fin = true; done(out); } }
-        setTimeout(function(){ if (!fin) { fin = true; if (out.site === '...') out.site = 'NO ANSWER 6s'; if (out.video === '...') out.video = 'NO ANSWER 6s'; done(out); } }, 6000);
-        var t0 = Date.now(), im = new Image();
-        im.onload = function(){ out.site = 'ok ' + (Date.now() - t0) + 'ms'; one(); }; im.onerror = function(){ out.site = 'FAIL'; one(); };
-        im.src = '/favicon.ico?probe=' + t0;
-        var first = document.querySelector('video source[src],video source[data-loop-src]'), u = first && (first.getAttribute('src') || first.getAttribute('data-loop-src'));
-        if (u && window.fetch) fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 'probe=' + t0, { mode: 'no-cors', cache: 'no-store', headers: { Range: 'bytes=0-1' } })
-          .then(function(){ out.video = 'ok ' + (Date.now() - t0) + 'ms'; one(); }, function(){ out.video = 'FAIL'; one(); });
-        else { out.video = 'not tried'; one(); }
-      }
-      setInterval(function(){
-        if (document.hidden || lite) return;
-        var stuck = [], on = 0;
-        vids.forEach(function(v){
-          var r = v.getBoundingClientRect(), vis = r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
-          if (!vis) { v._stillFor = 0; v._recT = undefined; return; }
-          on++;
-          var moving = v._recT !== undefined && v.currentTime !== v._recT; v._recT = v.currentTime;
-          if (moving) { v._stillFor = 0; v._logged = false; return; }
-          v._stillFor = (v._stillFor || 0) + 2;
-          if (v._stillFor >= 4 && !v._logged) { v._logged = true; stuck.push(state(v)); }
-        });
-        if (stuck.length) probe(function(net){ log({ e: 'STUCK', n: stuck.length + ' of ' + on + ' on screen', st: stuck.slice(0, 4), site: net.site, video: net.video, hist: history.length }); });
-      }, 2000);
-    }
     function letGo(){
       var all = function(){ return Array.prototype.slice.call(document.querySelectorAll('video')); };
       window.addEventListener('pagehide', function(){

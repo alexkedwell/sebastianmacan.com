@@ -39,15 +39,16 @@
     soulchords:    { name: 'Soul Chords 240',        cents: 1000, priceId: 'pri_01m2ckv8b9gm2dt8ka25f87cyq' },
     tears:         { name: 'Tears - Beautiful Minor Progressions', cents: 2000, priceId: 'pri_01m2ckv7rdr7cxqas4mkvb6cbj' },
     dnbbrothers:   { name: 'Drum & Bass Brothers',   cents: 2000, priceId: 'pri_01m85ns227m2a1nvbemn0btm48' },
-    /* Modal Series: FREE since Dec 4 2026. Listed so the baskets that contain them can name them; never in the cart (free:true). */
-    ionian:        { name: 'Ionian Mode 48',         cents: 0, priceId: null, free: true },
-    dorian:        { name: 'Dorian Mode 48',         cents: 0, priceId: null, free: true },
-    phrygian:      { name: 'Phrygian Mode 48',       cents: 0, priceId: null, free: true },
-    lydian:        { name: 'Lydian Mode 48',         cents: 0, priceId: null, free: true },
-    mixolydian:    { name: 'Mixolydian Mode 48',     cents: 0, priceId: null, free: true },
-    aeolian:       { name: 'Aeolian Mode 48',        cents: 0, priceId: null, free: true },
-    locrian:       { name: 'Locrian Mode 48',        cents: 0, priceId: null, free: true },
+    /* Modal Series */
+    ionian:        { name: 'Ionian Mode 48',         cents: 500, priceId: 'pri_01m1gnsxxvfs2nbag2280x8ydj' },
+    dorian:        { name: 'Dorian Mode 48',         cents: 500, priceId: 'pri_01m1gnsy80zd3s9wnzgxk4dtgc' },
+    phrygian:      { name: 'Phrygian Mode 48',       cents: 500, priceId: 'pri_01m1gnsyh2zn6hkdp22h1n6vke' },
+    lydian:        { name: 'Lydian Mode 48',         cents: 500, priceId: 'pri_01m1gnsysmfa7ejv2s88q66ae5' },
+    mixolydian:    { name: 'Mixolydian Mode 48',     cents: 500, priceId: 'pri_01m1gnsz22tc0s96mj22p199bk' },
+    aeolian:       { name: 'Aeolian Mode 48',        cents: 500, priceId: 'pri_01m1gnszb10sszgqjgfhf2ja1z' },
+    locrian:       { name: 'Locrian Mode 48',        cents: 500, priceId: 'pri_01m1gnszmtjsf1tay41580e54r' },
     /* bundles / baskets */
+    allmodes:      { name: 'All 7 Modes Basket',     cents: 1200, priceId: 'pri_01m1gnszy7hgdp0xw9gfyqe7ha' },
     midimega:      { name: 'MIDI Mega Basket',       cents: 4900, priceId: 'pri_01m09n48fjhgmpb2hxcmr2kyf0' },
     lofibasket:    { name: 'Lofi Basket',            cents: 2200, priceId: 'pri_01m1nckxzp0m01qh26zs7qq99t' },
     chordbasket:   { name: 'Chord Basket',           cents: 6900, priceId: 'pri_01m36c5kc3z84gvnnc1nyej57d' },
@@ -65,9 +66,9 @@
     studiobasket:      { page: 'basket-studio.html',      items: ['fireplace', 'honey', 'pocket'] },
     lofibasket:        { page: 'basket-lofi.html',        items: ['fireplace', 'honey'] },
     chordbasket:       { page: 'basket-chord.html',       items: ['magician', 'hitmaker', 'tears', 'clubchords', 'soulchords', 'ionian', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'aeolian', 'locrian'] },
-    midimega:          { page: 'basket-midi.html',        items: ['hitmaker', 'tears', 'clubchords', 'soulchords', 'ionian', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'aeolian', 'locrian'] }
+    midimega:          { page: 'basket-midi.html',        items: ['hitmaker', 'tears', 'clubchords', 'soulchords', 'ionian', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'aeolian', 'locrian'] },
+    allmodes:          { page: 'basket-modes.html',       items: ['ionian', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'aeolian', 'locrian'] }
   };
-  var MODES = ['ionian', 'dorian', 'phrygian', 'lydian', 'mixolydian', 'aeolian', 'locrian'];   /* free downloads, not for sale */
   /* Upsell is muted while everything is free (launch window). Flip to true on price-flip day. */
   var UPSELL_ON = true;
 
@@ -76,7 +77,7 @@
   function load() {
     try {
       var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
-      if (Array.isArray(raw)) return raw.filter(function (id) { return CATALOG[id] && !CATALOG[id].free; });
+      if (Array.isArray(raw)) return raw.filter(function (id) { return CATALOG[id]; });
     } catch (e) {}
     return [];
   }
@@ -445,7 +446,7 @@
   /* "Chordsmith" / "Fireplace and Honey" / "10 more chord packs" / "Chordsmith and 10 more chord packs".
      more = say "N more ... packs" (the shopper already holds a pack). joiner ' + ' gives "Biome + Chordsmith". */
   function describe(ids, more, joiner) {
-    var PACKS = BASKETS.midimega.items;
+    var PACKS = BASKETS.midimega.items, MODES = BASKETS.allmodes.items;
     var packs = ids.filter(function (i) { return PACKS.indexOf(i) !== -1; });
     var parts = ids.filter(function (i) { return PACKS.indexOf(i) === -1; }).map(shortName);
     if (packs.length > 2) {
@@ -548,7 +549,7 @@
   var LAST_KEY = 'sm_last_added_v1';
   function lastAdded() { try { return sessionStorage.getItem(LAST_KEY); } catch (e) { return null; } }
   function add(id, opts) {
-    if (!CATALOG[id] || CATALOG[id].free) return;
+    if (!CATALOG[id]) return;
     if (cart.indexOf(id) === -1) {
       cart.push(id);
       save(cart);

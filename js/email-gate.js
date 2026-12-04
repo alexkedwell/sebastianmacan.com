@@ -40,16 +40,7 @@
     hitmakercomplete: { g1: "#d9151f", g2: "#7a0a12", shadow: "rgba(217,21,31,.30)" },
     clubchords: { g1: "#e5e7eb", g2: "#9aa0a8", shadow: "rgba(154,160,168,.30)" },
     soulchords: { g1: "#ffd45c", g2: "#c8791c", shadow: "rgba(255,212,92,.30)" },
-    tears: { g1: "#a855f7", g2: "#6d28d9", shadow: "rgba(168,85,247,.30)" },
-    /* free MIDI mode packs (Dec 4 2026): one zip, same file on Mac and Windows */
-    ionianmode48: { g1: "#c8ff4a", g2: "#22e5ff", shadow: "rgba(200,255,74,.30)", label: "Ionian Mode 48", midi: 1 },
-    dorianmode48: { g1: "#39e6d0", g2: "#4a90ff", shadow: "rgba(57,230,208,.30)", label: "Dorian Mode 48", midi: 1 },
-    phrygianmode48: { g1: "#ff3d5a", g2: "#8b0000", shadow: "rgba(255,61,90,.30)", label: "Phrygian Mode 48", midi: 1 },
-    lydianmode48: { g1: "#c084fc", g2: "#7dd8ff", shadow: "rgba(192,132,252,.30)", label: "Lydian Mode 48", midi: 1 },
-    mixolydianmode48: { g1: "#ff8c42", g2: "#ffd84a", shadow: "rgba(255,140,66,.30)", label: "Mixolydian Mode 48", midi: 1 },
-    aeolianmode48: { g1: "#7b8cff", g2: "#3d4a8f", shadow: "rgba(123,140,255,.30)", label: "Aeolian Mode 48", midi: 1 },
-    locrianmode48: { g1: "#e8e8f0", g2: "#6b21a8", shadow: "rgba(232,232,240,.30)", label: "Locrian Mode 48", midi: 1 },
-    allmodes336: { g1: "#ff3d5a", g2: "#39e6d0", shadow: "rgba(255,61,90,.30)", label: "All 7 Modes", midi: 1 }
+    tears: { g1: "#a855f7", g2: "#6d28d9", shadow: "rgba(168,85,247,.30)" }
   };
 
   var css = "" +
@@ -115,8 +106,7 @@
       try {
         var hp = document.getElementById("eg-hp");
         // Library: record the free grab + send the welcome/library email (fire-and-forget, never blocks)
-        var FREE = { candybag: 1, chop: 1, scrap: 1, orbit: 1, jelly: 1, warble: 1, smear: 1, stutter: 1, twitch: 1, gremlinbasket: 1,
-          ionianmode48: 1, dorianmode48: 1, phrygianmode48: 1, lydianmode48: 1, mixolydianmode48: 1, aeolianmode48: 1, locrianmode48: 1, allmodes336: 1 };
+        var FREE = { candybag: 1, chop: 1, scrap: 1, orbit: 1, jelly: 1, warble: 1, smear: 1, stutter: 1, twitch: 1, gremlinbasket: 1 };
         if (FREE[plugin] && !(hp && hp.value)) {
           try {
             fetch("https://dl.sebastianmacan.com/library/free-grab", {
@@ -158,7 +148,7 @@
       '<button class="eg-close" aria-label="Close">&times;</button>' +
       '<div class="eg-kind">Free Download</div>' +
       '<h3 class="eg-title">Get <em>' + name + '</em></h3>' +
-      '<p class="eg-sub">Type your email and the download starts right away. ' + (acc.midi ? 'We also email you the download link.' : 'We also email you the Mac and Windows download links.') + ' The email you use becomes your library: sign in any time and you\u2019ll find all your products there. No password to remember.</p>' +
+      '<p class="eg-sub">Type your email and the download starts right away. We also email you the Mac and Windows download links. The email you use becomes your library: sign in any time and you\u2019ll find all your products there. No password to remember.</p>' +
       '<form class="eg-form" novalidate>' +
       '<input class="eg-input" type="email" name="email" placeholder="you@studio.com" autocomplete="email" required>' +
       '<input class="eg-hp" type="text" id="eg-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +

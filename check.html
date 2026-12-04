@@ -17,7 +17,7 @@
 <div id="verdict">Measuring&hellip;</div>
 <table id="t"></table>
 </div>
-<script src="js/loops.js?v=10"></script>
+<script src="js/loops.js?v=11"></script>
 <script>
 (function(){
   var rows = [], t = document.getElementById('t');
@@ -48,6 +48,14 @@
     var sh = null; try { sh = JSON.parse(localStorage.getItem('sm_shake')); } catch (x) {}
     row('Page shake seen', sh ? 'YES: ' + sh.px + ' px jumps on ' + sh.page + ' at ' + sh.when.slice(0, 16).replace('T', ' ') + ' (window ' + sh.w + ' wide)' : 'no');
     row('Light mode', window.smLoops && window.smLoops.lite ? 'ON (' + window.smLoops.why + ')' : 'off');
+    var lg = []; try { lg = JSON.parse(localStorage.getItem('sm_looplog') || '[]'); } catch (x) {}
+    var bad = lg.filter(function(o){ return o.e === 'STUCK'; });
+    row('Black or frozen loops seen', bad.length ? 'YES, ' + bad.length + ' time' + (bad.length > 1 ? 's' : '') : 'no');
+    lg.slice(-14).reverse().forEach(function(o){
+      var when = (o.t || '').slice(5, 19).replace('T', ' ');
+      row(when, o.e === 'STUCK' ? 'STUCK ' + o.p + ': ' + o.n + ' [' + (o.st || []).join(' / ') + '] site ' + o.site + ', video host ' + o.video + ', pages held ' + o.hist
+        : 'opened ' + o.p + ' (' + o.how + '), pages held ' + o.hist + ', place ' + o.idx + ', loops ' + o.loops + (o.lite ? ', stills mode' : ''));
+    });
     var el = document.getElementById('verdict');
     if (soft) { el.className = 'bad'; el.textContent = 'This browser has graphics acceleration off. Video loops will struggle.'; }
     else if (low < 18) { el.className = 'bad'; el.textContent = 'This computer is struggling with the video (' + low + ' pictures a second).'; }

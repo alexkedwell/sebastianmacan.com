@@ -44,6 +44,49 @@
     return;
   }
 
+  /* Back to where you came from (Dec 4 2026, Alex): Biome -> Instruments Basket used to offer only
+     "Back to the baskets". A basket page opened from a product page now says "Back to Biome" /
+     "Back to Chordsmith" and steps back to that page. Opened any other way = "Back to the baskets" as before.
+     TRIAL: only in a browser tab that opened a page with ?backfrom=1 (?backfrom=0 turns it off again). */
+  var TKEY = 'sm_backfrom', FROM = 'sm_from', tq = /[?&]backfrom=(0|1)\b/.exec(location.search);
+  if (tq) { if (tq[1] === '1') set(TKEY, '1'); else del(TKEY); }
+  if (get(TKEY) === '1') {
+    var norm = function (p) { return p.replace(/\.html$/, '').replace(/\/+$/, '') || '/'; };
+    var isBasket = function (p) { return /^\/basket-[a-z]+$/.test(norm(p)); };
+    if (!isBasket(location.pathname)) {
+      /* product page: a click on anything that opens a basket page notes where the visitor is leaving from */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var u; try { u = new URL(a.href); } catch (_) { return; }
+        if (u.origin !== location.origin || !isBasket(u.pathname)) return;
+        var t = document.title, n = t.indexOf(' | ') > 0 ? t.split(' | ')[0].trim() : '';
+        if (!n || n.length > 24) return;
+        set(FROM, JSON.stringify({ p: norm(location.pathname), u: location.pathname, n: n, b: norm(u.pathname) }));
+      }, true);
+    } else {
+      var f = null, ref = '';
+      try { f = JSON.parse(get(FROM) || 'null'); } catch (_) {}
+      try { var rr = new URL(document.referrer); if (rr.origin === location.origin) ref = norm(rr.pathname); } catch (_) {}
+      if (f && f.n && f.u && f.b === norm(location.pathname) && ref === f.p) {
+        var link = document.querySelector('a.back');
+        if (link) {
+          link.setAttribute('data-back-from', f.u);
+          link.setAttribute('href', f.u);
+          link.textContent = '\u2190 Back to ' + f.n;
+          link.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+            if (history.length < 2) return;
+            e.preventDefault();
+            var left = false, t = setTimeout(function () { if (!left && !document.hidden) location.href = f.u; }, 1200);
+            window.addEventListener('pagehide', function () { left = true; clearTimeout(t); }, { once: true });
+            history.back();
+          });
+        }
+      }
+    }
+  }
+
   document.addEventListener('click', function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     var a = e.target.closest && e.target.closest('a[href]');

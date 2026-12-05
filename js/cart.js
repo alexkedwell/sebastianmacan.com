@@ -253,6 +253,9 @@
     '.smad.nobox.one img{grid-column:1;justify-self:end;aspect-ratio:1/1;width:100%;max-width:64px;height:auto;flex:none;}',
     '.smad.nobox.one .in{grid-column:2;padding:0;flex:none;}',
     '@media (min-width:700px){.smad.nobox.one .w{column-gap:16px;}.smad.nobox.one img{max-width:92px;}}',
+    /* Dec 4 2026: "lean nobox one both" = the same candy on the right side too, mirrored */
+    '.smad.nobox.one img,.smad.nobox.one .in{grid-row:1;}',
+    '.smad.nobox.one img.r{grid-column:3;justify-self:start;transform:scaleX(-1);}',
     /* product-page "Also in" chips */
     '.smchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:640px;font-size:12px;color:#8a8a94;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;}',
     '.smchips .lbl{font-weight:700;margin-right:2px;}',
@@ -737,13 +740,14 @@
     if (slot) {
       var abid = bids[0], amore = CATALOG[abid].cents - CATALOG[id].cents;
       var aothers = BASKETS[abid].items.filter(function (i) { return i !== id; });
-      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?( nobox( wash| words| one)?)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
+      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?( nobox( wash| words| one( both)?)?)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
       slot.innerHTML = '<a class="box" href="' + BASKETS[abid].page + '"><div class="w">' +
         '<img src="' + slot.getAttribute('data-basket-ad') + '" alt="' + CATALOG[abid].name + '" width="1400" height="1000" loading="lazy">' +
         '<div class="in"><div class="ttl">' + CATALOG[abid].name.toUpperCase() + '</div>' +
         '<div class="add">Add ' + describe(aothers, false) + ' for <span class="sv">+' + money(amore) + '</span></div>' +
         '<div class="by">by getting the ' + CATALOG[abid].name + ' \u00b7 ' + money(CATALOG[abid].cents) + ' total</div>' +
         '<span class="btn">Open the basket</span></div><span class="arrow">\u203a</span></div></a>';
+      if (/ both$/.test(slot.className)) { var ci = slot.querySelector('img'), cr = ci.cloneNode(false); cr.className = 'r'; cr.alt = ''; ci.parentNode.insertBefore(cr, slot.querySelector('.in').nextSibling); }
     }
   }
 

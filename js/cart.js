@@ -248,6 +248,11 @@
     /* Dec 2 2026: "lean nobox words" = no picture, the two lines centred */
     '.smad.nobox.words img{display:none;}',
     '.smad.nobox.words .in{padding:0 8px;}',
+    /* Dec 4 2026: "lean nobox one" = one small square picture (a hard candy) right beside the two lines; the lines sit dead centre of the page */
+    '.smad.nobox.one .w{display:grid;grid-template-columns:1fr auto 1fr;column-gap:10px;align-items:center;}',
+    '.smad.nobox.one img{grid-column:1;justify-self:end;aspect-ratio:1/1;width:100%;max-width:64px;height:auto;flex:none;}',
+    '.smad.nobox.one .in{grid-column:2;padding:0;flex:none;}',
+    '@media (min-width:700px){.smad.nobox.one .w{column-gap:16px;}.smad.nobox.one img{max-width:92px;}}',
     /* product-page "Also in" chips */
     '.smchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:640px;font-size:12px;color:#8a8a94;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;}',
     '.smchips .lbl{font-weight:700;margin-right:2px;}',
@@ -732,7 +737,7 @@
     if (slot) {
       var abid = bids[0], amore = CATALOG[abid].cents - CATALOG[id].cents;
       var aothers = BASKETS[abid].items.filter(function (i) { return i !== id; });
-      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?( nobox( wash| words)?)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
+      slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?( nobox( wash| words| one)?)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
       slot.innerHTML = '<a class="box" href="' + BASKETS[abid].page + '"><div class="w">' +
         '<img src="' + slot.getAttribute('data-basket-ad') + '" alt="' + CATALOG[abid].name + '" width="1400" height="1000" loading="lazy">' +
         '<div class="in"><div class="ttl">' + CATALOG[abid].name.toUpperCase() + '</div>' +

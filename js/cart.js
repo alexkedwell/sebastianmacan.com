@@ -256,6 +256,9 @@
     /* Dec 4 2026: "lean nobox one both" = the same candy on the right side too, mirrored */
     '.smad.nobox.one img,.smad.nobox.one .in{grid-row:1;}',
     '.smad.nobox.one img.r{grid-column:3;justify-self:start;transform:scaleX(-1);}',
+    /* Dec 4 2026: "faq" look */
+    '.smfaq a.knob{display:block;color:inherit;text-decoration:none;margin-bottom:0;}',
+    '.smfaq .sv{color:#39e6d0;font-weight:800;}',
     /* product-page "Also in" chips */
     '.smchips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:640px;font-size:12px;color:#8a8a94;font-family:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif;}',
     '.smchips .lbl{font-weight:700;margin-right:2px;}',
@@ -740,6 +743,13 @@
     if (slot) {
       var abid = bids[0], amore = CATALOG[abid].cents - CATALOG[id].cents;
       var aothers = BASKETS[abid].items.filter(function (i) { return i !== id; });
+      /* Dec 4 2026: look "faq" = a question card like the page's other questions (inside More Info), whole card is the link */
+      if (slot.getAttribute('data-basket-ad-look') === 'faq') {
+        slot.className = 'smfaq';
+        slot.innerHTML = '<a class="knob" href="' + BASKETS[abid].page + '"><b>Can I get ' + describe(aothers, false) + ' too?</b> Yes. Add ' + describe(aothers, false) +
+          ' for <span class="sv">+' + money(amore) + '</span> by getting the ' + CATALOG[abid].name + ' \u00b7 ' + money(CATALOG[abid].cents) + ' total.</a>';
+        return;
+      }
       slot.className = 'smad' + (/^(card|plain)$/.test(slot.getAttribute('data-basket-ad-phone') || '') ? ' ' + slot.getAttribute('data-basket-ad-phone') : '') + (/^lean( deskbtn)?( nobox( wash| words| one( both)?)?)?$/.test(slot.getAttribute('data-basket-ad-look') || '') ? ' ' + slot.getAttribute('data-basket-ad-look') : '');
       slot.innerHTML = '<a class="box" href="' + BASKETS[abid].page + '"><div class="w">' +
         '<img src="' + slot.getAttribute('data-basket-ad') + '" alt="' + CATALOG[abid].name + '" width="1400" height="1000" loading="lazy">' +
